@@ -1,0 +1,3334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>梁爽 · Liang Shuang</title>
+  <meta name="theme-color" content="#0d0d0e" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Noto+Sans+SC:wght@500;700;900&family=Caveat:wght@600&family=ZCOOL+KuaiLe&family=ZCOOL+XiaoWei&family=Ma+Shan+Zheng&family=Liu+Jian+Mao+Cao&family=Long+Cang&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0d0d0e;
+      --fg: #f3f1ec;
+      /* Apple system fonts first; Inter / Noto Sans SC only download on non-Apple devices */
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Inter", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* Light page behind everything; the fixed splash covers it during the intro */
+    html, body { min-height: 100%; background: #f3f1ec; color: var(--fg); }
+    body {
+      font-family: var(--font);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      font-synthesis: none;
+    }
+    body.is-intro { overflow: hidden; }
+
+    /* ---------- Splash ---------- */
+    .splash {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      background: radial-gradient(120% 90% at 50% 45%, #18181a 0%, var(--bg) 60%, #070708 100%);
+      overflow: hidden;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .grain {
+      position: absolute;
+      inset: -50%;
+      pointer-events: none;
+      opacity: 0.09;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      animation: grain 0.9s steps(6) infinite;
+    }
+    @keyframes grain {
+      0%   { transform: translate(0, 0); }
+      20%  { transform: translate(-3%, 2%); }
+      40%  { transform: translate(2%, -3%); }
+      60%  { transform: translate(-2%, -1%); }
+      80%  { transform: translate(3%, 3%); }
+      100% { transform: translate(0, 0); }
+    }
+
+    .vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, 0.55) 100%);
+    }
+
+    .stage {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 0 6vw;
+    }
+
+    .word {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      white-space: nowrap;
+      font-weight: 900;
+      font-size: clamp(2.1rem, 10vw, 8.5rem);
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--fg);
+      opacity: 0;
+      will-change: transform, opacity, filter, letter-spacing;
+    }
+    .word--cjk { font-weight: 800; letter-spacing: -0.02em; }
+    .word--outline { color: transparent; -webkit-text-stroke: 1.5px var(--fg); }
+    .word--accent { color: #ff9a5c; }
+
+    .name {
+      font-weight: 800;
+      font-size: clamp(4.5rem, 24vw, 14rem);
+      line-height: 1;
+      letter-spacing: -0.02em;
+      margin-right: 0; /* optical: tracking now tight */
+      color: var(--fg);
+      opacity: 0;
+      will-change: transform, opacity, filter;
+    }
+
+    /* Splash copy of the hero sits exactly where the site hero sits, so the circle reveal lines up */
+    .slogan-stage {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 8vh 6vw;
+      pointer-events: none;
+      visibility: hidden;
+    }
+    .slogan-stage .hero { color: var(--fg); }
+    .slogan-stage .hero .op,
+    .slogan-stage .hero .prompt { color: rgba(243, 241, 236, 0.35); }
+
+    .skip {
+      position: absolute;
+      right: max(1rem, env(safe-area-inset-right));
+      bottom: max(1rem, env(safe-area-inset-bottom));
+      z-index: 5;
+      font: 800 0.95rem/1 var(--font);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #f3f1ec;
+      background: rgba(243, 241, 236, 0.14);
+      border: 1.5px solid rgba(243, 241, 236, 0.55);
+      border-radius: 999px;
+      cursor: pointer;
+      padding: 0.85rem 1.35rem;
+      min-width: 5.5rem;
+      min-height: 2.85rem;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+    }
+    .skip:hover,
+    .skip:focus-visible {
+      color: #0d0d0e;
+      background: #f3f1ec;
+      border-color: #f3f1ec;
+      outline: none;
+    }
+
+    /* ---------- Hero formula (shared by splash + site) ---------- */
+    .hero {
+      --h: clamp(1.5rem, 7.2vw, 4.75rem);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.05em;
+      font-size: var(--h);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      color: #111;
+    }
+    .hero-line { position: relative; display: block; margin-right: 0; }
+    .hero-line--result { font-size: 1.8em; }
+    /* The formula is only typed during the intro, on top of the result line, then erased */
+    .hero-line--terms { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+    .hero span { display: inline-block; }
+    .hero .op { font-weight: 600; padding: 0 0.18em; color: rgba(17, 17, 17, 0.3); }
+
+    /* Terminal bits: prompt and caret sit outside the flow so the lines stay centered */
+    .hero .prompt { position: absolute; right: 100%; margin-right: 0.35em; font-weight: 600; color: rgba(17, 17, 17, 0.3); }
+    .hero-line--result .prompt { font-size: calc(1em / 1.8); top: 50%; transform: translateY(-50%); margin-right: 0.15em; }
+    .hero .caret { position: absolute; left: 100%; top: 0.12em; margin-left: 0.04em; width: 0.07em; height: 0.95em; }
+    .hero .caret::after { content: ""; position: absolute; inset: 0; background: currentColor; animation: blink 1s steps(1) infinite; }
+    /* The typing caret stays solid; its blinks are scripted in the timeline */
+    .hero .caret--free { left: 0; top: 0; margin: 0; }
+    .hero .caret--free::after { animation: none; }
+    .hero .q { position: absolute; top: 0; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* ---------- Main site ---------- */
+    .site {
+      position: relative;
+      z-index: 20;
+      min-height: 100vh;
+      min-height: 100svh;
+      background: #f3f1ec;
+      color: #111;
+      clip-path: circle(0% at 50% 50%);
+    }
+    .site.is-revealed { clip-path: none; }
+
+    .site-outro {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 8vh 6vw;
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .site-outro.is-gone {
+      opacity: 0;
+      transform: translateY(-12px);
+      pointer-events: none;
+    }
+
+    /* ---------- Home (screen 2) ---------- */
+    .home {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: max(2.5rem, env(safe-area-inset-top)) 1.35rem max(2.5rem, env(safe-area-inset-bottom));
+      max-width: 28rem;
+      margin: 0 auto;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s ease 0.08s, transform 0.65s ease 0.08s;
+      pointer-events: none;
+    }
+    .home.is-in {
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+    }
+
+    .globe-stage {
+      position: relative;
+      width: min(82vw, 22rem);
+      aspect-ratio: 1;
+      margin: 0 auto;
+    }
+    .globe-stage canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 50%;
+      background: transparent;
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .globe-stage canvas.is-out {
+      opacity: 0;
+      transform: scale(1.08);
+      pointer-events: none;
+    }
+    .globe-map {
+      position: absolute;
+      inset: 4%;
+      opacity: 0;
+      transform: scale(0.94);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+      pointer-events: none;
+    }
+    .globe-map.is-in {
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+    }
+    .globe-map .china-map { margin: 0; aspect-ratio: auto; height: 100%; }
+    .globe-map .china-map svg { height: 100%; }
+    .play-globe-caption {
+      margin-top: 1rem;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: rgba(17, 17, 17, 0.4);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .play-globe-caption.is-in { opacity: 1; }
+
+    .home-hello {
+      font-size: clamp(2.15rem, 9.5vw, 2.85rem);
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      line-height: 1.22;
+      margin-bottom: 0.75rem;
+      -webkit-font-smoothing: antialiased;
+    }
+    .home-hello span { display: block; }
+    .home-tagline {
+      font-size: clamp(0.92rem, 3.6vw, 1.05rem);
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1.55;
+      color: rgba(17, 17, 17, 0.55);
+      margin-bottom: 1.85rem;
+      max-width: 18em;
+    }
+    .home-tagline span { display: block; }
+
+    .numbers {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.35rem 1.1rem;
+      margin-bottom: 2.35rem;
+    }
+    .num {
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+    }
+    .num-value {
+      font-size: clamp(1.45rem, 6.2vw, 1.85rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .num-label {
+      font-size: 0.86rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+      color: rgba(17, 17, 17, 0.62);
+    }
+
+    .doors {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .door {
+      appearance: none;
+      border: 0;
+      cursor: pointer;
+      width: 100%;
+      padding: 1.15rem 1.25rem;
+      border-radius: 999px;
+      background: #111;
+      color: #f3f1ec;
+      text-align: center;
+      font: inherit;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .door:active { transform: scale(0.985); }
+    .door:hover { background: #2a2a2a; }
+    .door-cn {
+      display: inline;
+      font-size: 1.2rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+    }
+    .door-emoji {
+      display: inline;
+      margin-left: 0.35em;
+      letter-spacing: 0;
+      font-style: normal;
+    }
+
+    /* ---------- Panels ---------- */
+    .panel {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: #f3f1ec;
+      color: #111;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: max(1rem, env(safe-area-inset-top)) 1.5rem max(2.5rem, env(safe-area-inset-bottom));
+      transform: translateY(100%);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      visibility: hidden;
+    }
+    .panel.is-open {
+      transform: none;
+      visibility: visible;
+    }
+    .panel-inner {
+      max-width: 28rem;
+      margin: 0 auto;
+    }
+    .panel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.75rem;
+      padding-top: 0.25rem;
+    }
+    .panel-kicker {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: rgba(17, 17, 17, 0.4);
+    }
+    .panel-back {
+      appearance: none;
+      border: 0;
+      background: none;
+      font: 800 1.35rem/1 var(--font);
+      color: #111;
+      cursor: pointer;
+      padding: 0.45rem 0.55rem 0.45rem 0;
+      letter-spacing: 0;
+      min-width: 2.4rem;
+    }
+    .panel h2 {
+      font-size: clamp(1.75rem, 7.5vw, 2.25rem);
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      margin-bottom: 0.75rem;
+    }
+    .panel-lead {
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: rgba(17, 17, 17, 0.62);
+      margin-bottom: 1.75rem;
+    }
+    .slot {
+      border: 1px dashed rgba(17, 17, 17, 0.18);
+      border-radius: 1rem;
+      padding: 1.1rem 1.15rem;
+      margin-bottom: 0.85rem;
+      background: rgba(255, 255, 255, 0.35);
+    }
+    .slot-title {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      margin-bottom: 0.35rem;
+    }
+    .slot-meta {
+      font-size: 0.78rem;
+      color: rgba(17, 17, 17, 0.4);
+      letter-spacing: -0.02em;
+      margin-bottom: 0.45rem;
+    }
+    .slot p {
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: rgba(17, 17, 17, 0.7);
+    }
+    .slot-note {
+      margin-top: 0.55rem;
+      font-size: 0.72rem;
+      color: #b45309;
+      letter-spacing: -0.01em;
+    }
+    .price {
+      font-weight: 900;
+      color: #111;
+    }
+
+    /* ---------- 竖滑面板（认识我 / 与我协作 共用） ---------- */
+    .panel--snap {
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .meet-chrome {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: max(0.85rem, env(safe-area-inset-top)) 1.25rem 0.75rem;
+      background: linear-gradient(#f3f1ec 55%, rgba(243, 241, 236, 0));
+      pointer-events: none;
+    }
+    .meet-chrome .panel-back { pointer-events: auto; }
+    .meet-progress {
+      display: flex;
+      gap: 0.35rem;
+      pointer-events: none;
+    }
+    .meet-progress i {
+      width: 0.35rem;
+      height: 0.35rem;
+      border-radius: 50%;
+      background: rgba(17, 17, 17, 0.18);
+    }
+    .meet-progress i.is-on { background: #111; }
+
+    .meet-scroller {
+      flex: 1;
+      overflow-y: auto;
+      scroll-snap-type: y mandatory;
+      -webkit-overflow-scrolling: touch;
+      height: 100%;
+    }
+    .meet-slide {
+      min-height: 100%;
+      min-height: 100svh;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 4.5rem 1.35rem max(5.5rem, calc(env(safe-area-inset-bottom) + 4rem));
+      box-sizing: border-box;
+    }
+    .meet-slide-inner {
+      max-width: 26rem;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .meet-slide--top {
+      justify-content: flex-start;
+      padding-top: 4.75rem;
+    }
+
+    .meet-type {
+      font-size: clamp(1.85rem, 8.5vw, 2.55rem);
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+      min-height: 2.8em;
+    }
+    .meet-type .ch { opacity: 0; }
+    .meet-type .ch.is-on { opacity: 1; }
+    .meet-caret {
+      display: inline-block;
+      width: 0.08em;
+      height: 0.95em;
+      margin-left: 0.06em;
+      background: #111;
+      vertical-align: -0.08em;
+      opacity: 0;
+    }
+    .meet-caret.is-on { opacity: 1; }
+    .meet-caret.is-blink { animation: blink 0.7s steps(1) 2; }
+
+    .story-index {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: rgba(17, 17, 17, 0.35);
+      margin-bottom: 0.55rem;
+    }
+    .story-time {
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: rgba(17, 17, 17, 0.45);
+      margin-bottom: 0.45rem;
+    }
+    .story-title {
+      font-size: clamp(1.55rem, 7vw, 2rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: 0.75rem;
+    }
+    .story-caption {
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.65;
+      color: rgba(17, 17, 17, 0.78);
+      margin-bottom: 1.25rem;
+    }
+
+    .photo-rail-wrap { position: relative; }
+    .photo-rail {
+      display: flex;
+      gap: 0.75rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 0.35rem;
+      margin: 0 -0.15rem;
+      scrollbar-width: none;
+    }
+    .photo-rail::-webkit-scrollbar { display: none; }
+    .photo-card {
+      flex: 0 0 78%;
+      scroll-snap-align: center;
+      aspect-ratio: 4 / 5;
+      border-radius: 1rem;
+      background:
+        linear-gradient(160deg, rgba(17, 17, 17, 0.07), rgba(17, 17, 17, 0.02)),
+        #e7e4dc;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: rgba(17, 17, 17, 0.38);
+      line-height: 1.45;
+    }
+    .photo-dots {
+      display: flex;
+      justify-content: center;
+      gap: 0.35rem;
+      margin-top: 0.75rem;
+    }
+    .photo-dots i {
+      width: 0.32rem;
+      height: 0.32rem;
+      border-radius: 50%;
+      background: rgba(17, 17, 17, 0.18);
+    }
+    .photo-dots i.is-on { background: #111; }
+    .photo-hint {
+      margin-top: 0.55rem;
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      color: rgba(17, 17, 17, 0.35);
+    }
+
+    .cloud-head {
+      font-size: clamp(1.55rem, 7vw, 2rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.45rem;
+    }
+    .cloud-sub {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: rgba(17, 17, 17, 0.45);
+      margin-bottom: 1.35rem;
+      line-height: 1.5;
+    }
+    .wordcloud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem 1rem;
+      width: 100%;
+      min-height: 12rem;
+      padding: 0.5rem 0.15rem;
+    }
+    .wordcloud span {
+      position: relative;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      color: #111;
+      opacity: 0;
+      will-change: transform, opacity;
+      user-select: none;
+      line-height: 1.2;
+    }
+    .wordcloud span.w1 { font-size: clamp(1.65rem, 7.5vw, 2.1rem); }
+    .wordcloud span.w2 { font-size: clamp(1.25rem, 5.4vw, 1.5rem); color: rgba(17, 17, 17, 0.85); }
+    .wordcloud span.w3 { font-size: clamp(1rem, 4.2vw, 1.15rem); color: rgba(17, 17, 17, 0.58); }
+    .wordcloud span.w4 { font-size: clamp(0.82rem, 3.4vw, 0.95rem); color: rgba(17, 17, 17, 0.4); }
+
+    /* 接下来要去哪：登机牌（呼应数字游民） */
+    .pass-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: rgba(17, 17, 17, 0.4);
+      margin-bottom: 0.85rem;
+    }
+    .boarding-pass {
+      background: #111;
+      color: #f3f1ec;
+      border-radius: 1.15rem;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+    }
+    .pass-top {
+      padding: 1.25rem 1.25rem 1.1rem;
+      border-bottom: 1px dashed rgba(243, 241, 236, 0.22);
+    }
+    .pass-airline {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: rgba(243, 241, 236, 0.45);
+      margin-bottom: 1.1rem;
+    }
+    .pass-route {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.35rem;
+    }
+    .pass-from, .pass-to {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .pass-to { text-align: right; }
+    .pass-code {
+      font-size: clamp(1.85rem, 8vw, 2.35rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+    .pass-city {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: rgba(243, 241, 236, 0.5);
+    }
+    .pass-plane {
+      flex: 1;
+      text-align: center;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      color: rgba(243, 241, 236, 0.35);
+      padding-bottom: 0.35rem;
+    }
+    .pass-mid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0.75rem;
+      padding: 1rem 1.25rem;
+    }
+    .pass-field b {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: rgba(243, 241, 236, 0.4);
+      margin-bottom: 0.3rem;
+    }
+    .pass-field span {
+      font-size: 0.92rem;
+      font-weight: 900;
+      letter-spacing: -0.015em;
+    }
+    .pass-bottom {
+      padding: 1rem 1.25rem 1.25rem;
+      background: rgba(243, 241, 236, 0.06);
+    }
+    .pass-bottom b {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: rgba(243, 241, 236, 0.4);
+      margin-bottom: 0.55rem;
+    }
+    .pass-stops {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .pass-stops i {
+      font-style: normal;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 0.35rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(243, 241, 236, 0.28);
+      letter-spacing: -0.02em;
+    }
+    .pass-note {
+      margin-top: 1rem;
+      font-size: 0.92rem;
+      font-weight: 800;
+      line-height: 1.65;
+      color: rgba(17, 17, 17, 0.7);
+    }
+
+    /* 与我协作 */
+    .work-kicker {
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: rgba(17, 17, 17, 0.4);
+      margin-bottom: 1rem;
+    }
+    .work-head {
+      font-size: clamp(1.85rem, 8.5vw, 2.55rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      margin-bottom: 1.5rem;
+    }
+    .work-hint {
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: rgba(17, 17, 17, 0.35);
+      margin-top: 1.25rem;
+    }
+    .skill-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin: 0 -0.25rem;
+      touch-action: pan-y;
+    }
+    .skill-list--soft .skill-tag {
+      color: rgba(17, 17, 17, 0.55);
+    }
+    .skill-list--soft .skill-copy {
+      color: rgba(17, 17, 17, 0.42);
+    }
+    .skill-list--soft .skill-row {
+      border-bottom-color: rgba(17, 17, 17, 0.06);
+      padding-top: 0.72rem;
+      padding-bottom: 0.72rem;
+    }
+    .skill-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 0.85rem 0.35rem;
+      border-bottom: 1px solid rgba(17, 17, 17, 0.08);
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .skill-row:first-child { padding-top: 0.25rem; }
+    .skill-row:active { cursor: grabbing; background: rgba(17, 17, 17, 0.03); }
+    .skill-tag {
+      flex: 0 0 2.4em;
+      font-size: 1.05rem;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      line-height: 1.4;
+      color: #111;
+    }
+    .skill-copy {
+      flex: 1;
+      font-size: 0.95rem;
+      font-weight: 800;
+      line-height: 1.55;
+      color: rgba(17, 17, 17, 0.58);
+      letter-spacing: -0.02em;
+    }
+    .skill-sheet {
+      position: absolute;
+      inset: 0;
+      z-index: 8;
+      background: #f3f1ec;
+      color: #111;
+      transform: translateX(100%);
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: max(1rem, env(safe-area-inset-top)) 1.35rem max(2rem, env(safe-area-inset-bottom));
+    }
+    .skill-sheet.is-open {
+      transform: none;
+      visibility: visible;
+    }
+    .skill-sheet.is-from-left { transform: translateX(-100%); }
+    .skill-sheet.is-from-left.is-open { transform: none; }
+    .skill-sheet-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.75rem;
+    }
+    .skill-sheet-tag {
+      font-size: 0.8rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      color: rgba(17, 17, 17, 0.4);
+    }
+    .skill-sheet-back {
+      appearance: none;
+      border: 0;
+      background: none;
+      font: 800 1.25rem/1 var(--font);
+      color: rgba(17, 17, 17, 0.55);
+      cursor: pointer;
+      padding: 0.35rem 0.2rem;
+      letter-spacing: 0;
+      min-width: 2.2rem;
+    }
+    .skill-sheet-title {
+      font-size: clamp(1.75rem, 8vw, 2.35rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: 0.85rem;
+    }
+    .skill-sheet-lead {
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.65;
+      color: rgba(17, 17, 17, 0.62);
+      margin-bottom: 1.75rem;
+      max-width: 22em;
+    }
+    .skill-proof {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .skill-proof-card {
+      border: 1px dashed rgba(17, 17, 17, 0.16);
+      border-radius: 1rem;
+      padding: 1.15rem 1.2rem;
+      background: rgba(255, 255, 255, 0.4);
+      min-height: 7.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .skill-proof-card strong {
+      display: block;
+      font-size: 1.05rem;
+      font-weight: 900;
+      letter-spacing: -0.015em;
+      margin-bottom: 0.4rem;
+    }
+    .skill-proof-card span {
+      font-size: 0.9rem;
+      font-weight: 800;
+      line-height: 1.55;
+      color: rgba(17, 17, 17, 0.45);
+    }
+    .skill-sheet-tip {
+      margin-top: 1.25rem;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      color: rgba(17, 17, 17, 0.32);
+      text-align: center;
+    }
+    .learn-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+    .learn-list li {
+      font-size: clamp(1.2rem, 5.2vw, 1.45rem);
+      font-weight: 900;
+      letter-spacing: -0.015em;
+      line-height: 1.4;
+    }
+    .learn-list li small {
+      display: block;
+      margin-top: 0.35rem;
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: rgba(17, 17, 17, 0.45);
+      line-height: 1.5;
+    }
+    .biz-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 2.25rem;
+    }
+    .biz-item .offer-price {
+      font-size: clamp(2.4rem, 12vw, 3.2rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      margin-bottom: 0.55rem;
+    }
+    .biz-item .offer-title {
+      font-size: clamp(1.45rem, 6.5vw, 1.85rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: 0.45rem;
+    }
+    .biz-item .offer-desc {
+      font-size: 0.98rem;
+      font-weight: 800;
+      line-height: 1.65;
+      color: rgba(17, 17, 17, 0.58);
+      max-width: 18em;
+    }
+    .biz-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: rgba(17, 17, 17, 0.35);
+      margin-bottom: 0.45rem;
+    }
+    .event-rail {
+      display: flex;
+      gap: 0.85rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      margin: 0 -1.35rem;
+      padding: 0.25rem 1.35rem 0.5rem;
+      scrollbar-width: none;
+      touch-action: pan-x;
+    }
+    .event-rail::-webkit-scrollbar { display: none; }
+    .event-card {
+      position: relative;
+      flex: 0 0 min(72vw, 16.5rem);
+      scroll-snap-align: start;
+      aspect-ratio: 3 / 4;
+      border-radius: 1.1rem;
+      overflow: hidden;
+      background: #111;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.1rem 1.15rem;
+      color: #f3f1ec;
+      isolation: isolate;
+    }
+    .event-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+    .event-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(to top, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.18) 45%, transparent 70%);
+      pointer-events: none;
+    }
+    .event-card strong,
+    .event-card span {
+      position: relative;
+      z-index: 2;
+    }
+    .event-card strong {
+      font-size: 1.02rem;
+      font-weight: 900;
+      letter-spacing: -0.015em;
+      color: #fff;
+      margin-bottom: 0.2rem;
+      line-height: 1.3;
+    }
+    .event-card span {
+      font-size: 0.78rem;
+      font-weight: 800;
+      line-height: 1.35;
+      color: rgba(243, 241, 236, 0.72);
+      letter-spacing: -0.01em;
+    }
+
+    /* 与我玩耍 */
+    .play-line {
+      font-size: clamp(1.75rem, 8vw, 2.35rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
+    }
+    .play-sub {
+      margin-top: 1rem;
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.6;
+      color: rgba(17, 17, 17, 0.45);
+    }
+    .china-map {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1.05;
+      margin-top: 0.5rem;
+    }
+    .china-map svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .china-map .land {
+      fill: #f3f1ec;
+      stroke: #111;
+      stroke-width: 2.5;
+    }
+    .map-pin {
+      cursor: pointer;
+      fill: #111;
+      opacity: 0;
+      transform: scale(0);
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, fill 0.2s ease;
+    }
+    .map-pin.is-ready {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .map-pin:hover, .map-pin:focus { transform: scale(1.35); }
+    .map-pin.is-on { fill: #ff6b4a; }
+    .map-hint {
+      margin-top: 0.85rem;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      color: rgba(17, 17, 17, 0.4);
+    }
+    .interest-hint {
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: rgba(17, 17, 17, 0.4);
+      margin-bottom: 0.85rem;
+    }
+
+    /* 兴趣：径向扇形环 · 视口只截取正下方完整一张 + 两侧斜角 */
+    .ring-page {
+      display: flex;
+      flex-direction: column;
+      min-height: calc(100% - 2rem);
+      padding-top: 0.15rem;
+    }
+    .ring-eyebrow {
+      font-size: clamp(1.35rem, 5.5vw, 1.75rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: #111;
+      margin: 0 0 0.95rem;
+      line-height: 1.25;
+      position: relative;
+      z-index: 2;
+    }
+    .ring-stage {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      max-width: 26rem;
+      margin: 0 auto;
+      min-height: min(64vh, 30rem);
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
+    }
+    .ring-stage.is-drag {
+      touch-action: none;
+      cursor: grabbing;
+    }
+    .ring-viewport {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      /* 裁掉上半圈：只留正下方完整一张 + 左右斜角 */
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 8%, #000 28%, #000 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, transparent 8%, #000 28%, #000 100%);
+      perspective: 1000px;
+    }
+    .ring-fan {
+      --radius: 13rem;
+      --card-w: 12.5rem;
+      --card-h: 19.4rem;
+      --step: 51.428deg;
+      --rot: 0deg;
+      position: absolute;
+      left: 50%;
+      /* 圆心在视口上方，正下方那张落在画面中央 */
+      top: calc(52% - var(--radius));
+      width: 0;
+      height: 0;
+      transform: rotateX(22deg) rotate(var(--rot));
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ring-stage.is-drag .ring-fan {
+      transition: none;
+    }
+    .ring-card {
+      position: absolute;
+      left: calc(var(--card-w) / -2);
+      top: calc(var(--card-h) / -2);
+      width: var(--card-w);
+      height: var(--card-h);
+      border: 2.4px solid #111;
+      background: #e4e1da;
+      background-size: cover;
+      background-position: center;
+      transform: rotate(calc(var(--i) * var(--step))) translateY(var(--radius));
+      transform-origin: center center;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      pointer-events: none;
+      box-shadow: 0 6px 18px rgba(17, 17, 17, 0.08);
+    }
+    .ring-card.is-front {
+      pointer-events: auto;
+      z-index: 2;
+      box-shadow: 0 12px 28px rgba(17, 17, 17, 0.14);
+    }
+    .ring-card.is-peek {
+      z-index: 1;
+    }
+    .ring-arrow {
+      display: block;
+      width: 2.4rem;
+      height: 1.35rem;
+      margin: 0.35rem auto 0.35rem;
+      color: rgba(17, 17, 17, 0.55);
+      position: relative;
+      z-index: 2;
+    }
+    .ring-tip {
+      text-align: center;
+      min-height: 1.35em;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: rgba(17, 17, 17, 0.5);
+      letter-spacing: -0.02em;
+      position: relative;
+      z-index: 2;
+    }
+
+    .china-map-wrap {
+      width: 100%;
+      max-width: 26rem;
+      margin: 0 auto;
+    }
+    .china-map-host {
+      width: 100%;
+      line-height: 0;
+    }
+    .china-map-host svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .china-map-host .prov {
+      fill: #ebe8e2;
+      stroke: rgba(17, 17, 17, 0.28);
+      stroke-width: 0.7;
+      stroke-linejoin: round;
+      transition: fill 0.45s ease, stroke 0.45s ease, stroke-width 0.45s ease;
+    }
+    .china-map-host .prov.is-been {
+      fill: #111;
+      stroke: none;
+      cursor: pointer;
+      outline: none;
+      opacity: 0;
+    }
+    .china-map-host .prov.is-been.is-ready { opacity: 1; }
+    .china-map-host .prov.is-been.is-on { fill: #ff6b4a; }
+    .china-map-host .been-outlines {
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.45s ease 0.25s;
+    }
+    .china-map-host.is-inked .been-outlines { opacity: 1; }
+    .map-note {
+      margin-top: 0.75rem;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      color: rgba(17, 17, 17, 0.4);
+    }
+
+    /* 愿望：钉子路线图 · 钉一下→字浮现→虚线拐弯→再钉 */
+    .pin-board {
+      position: relative;
+      width: 100%;
+      max-width: 24rem;
+      margin: 0.2rem auto 0;
+      height: min(68vh, 32rem);
+      --ink: #111;
+    }
+    .pin-routes {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .pin-seg {
+      fill: none;
+      stroke: var(--ink);
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 2.2 7 4.5 9 2 8;
+      opacity: 0;
+    }
+    .pin-seg.is-draw {
+      opacity: 1;
+    }
+    .pin-node {
+      position: absolute;
+      z-index: 1;
+      width: 0;
+      height: 0;
+    }
+    .pin-nail {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 0.95rem;
+      height: 0.95rem;
+      margin: -0.48rem 0 0 -0.48rem;
+      border-radius: 50%;
+      background: #f3f1ec;
+      border: 2.4px solid var(--ink);
+      box-shadow:
+        0 0 0 1.5px #f3f1ec,
+        1px 2px 0 rgba(17, 17, 17, 0.12);
+      transform: scale(0) rotate(-18deg);
+      opacity: 0;
+      transition: transform 0.45s cubic-bezier(0.22, 1.4, 0.36, 1), opacity 0.2s ease;
+    }
+    .pin-nail::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 0.28rem;
+      height: 0.28rem;
+      margin: -0.14rem 0 0 -0.14rem;
+      border-radius: 50%;
+      background: var(--ink);
+    }
+    .pin-node.is-nailed .pin-nail {
+      opacity: 1;
+      transform: scale(1) rotate(var(--twist, -12deg));
+    }
+    .pin-label {
+      position: absolute;
+      width: max-content;
+      max-width: 9.5rem;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .pin-node.is-said .pin-label {
+      opacity: 1;
+    }
+    /* 字永远躲在钉子外侧，躲开虚线走向 */
+    .pin-label.is-e {
+      left: 1.35rem;
+      top: 0.9rem;
+      text-align: left;
+    }
+    .pin-label.is-w {
+      right: 1.35rem;
+      top: 0.9rem;
+      text-align: right;
+    }
+    .pin-label.is-s {
+      left: 50%;
+      top: 1.15rem;
+      transform: translate(-50%, 6px);
+      text-align: center;
+    }
+    .pin-node.is-said .pin-label.is-s,
+    .pin-node.is-said .pin-label.is-e,
+    .pin-node.is-said .pin-label.is-w,
+    .pin-node.is-said .pin-label.is-ne,
+    .pin-node.is-said .pin-label.is-nw {
+      transform: translate(0, 0);
+    }
+    .pin-node.is-said .pin-label.is-s {
+      transform: translate(-50%, 0);
+    }
+    .pin-label.is-ne {
+      left: 1.2rem;
+      bottom: 1.1rem;
+      text-align: left;
+    }
+    .pin-label.is-nw {
+      right: 1.2rem;
+      bottom: 1.1rem;
+      text-align: right;
+    }
+    .pin-when {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      color: rgba(17, 17, 17, 0.4);
+      margin-bottom: 0.12rem;
+    }
+    .pin-what {
+      display: block;
+      font-size: 0.98rem;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+      color: #111;
+    }
+    .pin-sub {
+      display: block;
+      margin-top: 0.1rem;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: rgba(17, 17, 17, 0.45);
+    }
+
+    .work-link-inner {
+      display: grid;
+      place-items: center;
+      min-height: 70vh;
+    }
+    .link-cta {
+      appearance: none;
+      border: 0;
+      background: #111;
+      color: #f3f1ec;
+      font: inherit;
+      font-size: clamp(1.15rem, 4.5vw, 1.35rem);
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      padding: 1.15rem 2.4rem;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(17, 17, 17, 0.18);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .link-cta:active { transform: scale(0.97); }
+    .link-cta:focus-visible { outline: 2px solid #111; outline-offset: 4px; }
+
+    .link-sheet {
+      position: fixed;
+      inset: 0;
+      z-index: 72;
+      display: grid;
+      place-items: end center;
+      background: rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s;
+    }
+    .link-sheet.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .link-card {
+      position: relative;
+      width: min(100%, 26rem);
+      background: #f3f1ec;
+      color: #111;
+      border-radius: 1.25rem 1.25rem 0 0;
+      padding: 1.5rem 1.35rem max(1.6rem, env(safe-area-inset-bottom));
+      transform: translateY(100%);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .link-sheet.is-open .link-card { transform: none; }
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.15rem;
+      min-height: 2rem;
+    }
+    .sheet-head h3 {
+      font-size: 1.2rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      margin: 0;
+    }
+    .sheet-x {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: #111;
+      width: 2.4rem;
+      height: 2.4rem;
+      margin: -0.4rem -0.5rem -0.4rem 0;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .sheet-x svg { width: 1.15rem; height: 1.15rem; display: block; }
+    .sheet-x:hover,
+    .sheet-x:focus-visible {
+      background: rgba(17, 17, 17, 0.06);
+      outline: none;
+    }
+    .link-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin: 0;
+      padding: 0;
+    }
+    .link-item {
+      display: grid;
+      grid-template-columns: 2.25rem minmax(0, 1fr);
+      column-gap: 0.9rem;
+      align-items: start;
+      width: 100%;
+      margin: 0;
+      padding: 0.85rem 0.65rem;
+      border: 0;
+      border-radius: 0.75rem;
+      background: transparent;
+      color: #111;
+      text-decoration: none;
+      text-align: left;
+      font: inherit;
+      cursor: pointer;
+      box-sizing: border-box;
+    }
+    .link-item:hover,
+    .link-item:focus-visible {
+      background: rgba(17, 17, 17, 0.05);
+      outline: none;
+    }
+    .link-ico {
+      width: 2.25rem;
+      height: 2.25rem;
+      margin-top: 0.05rem;
+      display: grid;
+      place-items: center;
+      color: #111;
+    }
+    .link-ico svg { width: 1.3rem; height: 1.3rem; display: block; }
+    .link-body {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.18rem;
+    }
+    .link-main {
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      line-height: 1.35;
+      word-break: break-all;
+    }
+    .link-note {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: rgba(17, 17, 17, 0.42);
+      letter-spacing: 0.02em;
+      line-height: 1.35;
+    }
+
+    .city-sheet {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      display: grid;
+      place-items: end center;
+      background: rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s;
+    }
+    .city-sheet.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .city-card {
+      position: relative;
+      width: min(100%, 26rem);
+      background: #f3f1ec;
+      border-radius: 1.25rem 1.25rem 0 0;
+      padding: 1.35rem 1.35rem max(1.35rem, env(safe-area-inset-bottom));
+      transform: translateY(100%);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .city-sheet.is-open .city-card { transform: none; }
+    .city-card .sheet-head {
+      margin-bottom: 0.85rem;
+    }
+    .city-card .sheet-head h3 {
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      margin: 0;
+    }
+    .city-photo {
+      aspect-ratio: 4 / 3;
+      border-radius: 1rem;
+      background: #e7e4dc;
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: rgba(17, 17, 17, 0.38);
+      letter-spacing: -0.01em;
+      margin-bottom: 1rem;
+      text-align: center;
+      padding: 1rem;
+      line-height: 1.45;
+    }
+    .city-card p {
+      font-size: 0.95rem;
+      font-weight: 800;
+      line-height: 1.55;
+      color: rgba(17, 17, 17, 0.6);
+      margin-bottom: 1rem;
+    }
+    .meet-guide {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: max(1.1rem, env(safe-area-inset-bottom));
+      z-index: 5;
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: 0;
+      color: rgba(17, 17, 17, 0.4);
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+      animation: nudge 1.4s ease-in-out infinite;
+    }
+    .meet-guide.is-hide { opacity: 0; }
+    @keyframes nudge {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(5px); }
+    }
+
+    @media (min-width: 720px) {
+      .numbers { gap: 1.5rem 1.25rem; }
+      .doors { gap: 0.85rem; }
+      .photo-card { flex-basis: 55%; }
+    }
+
+  </style>
+</head>
+<body class="is-intro">
+
+  <div class="splash" id="splash" aria-label="Intro animation — click to skip">
+    <div class="stage" id="stage">
+      <h1 class="name" id="name">梁爽</h1>
+    </div>
+    <div class="grain"></div>
+    <div class="vignette"></div>
+    <button class="skip" id="skip" type="button">Skip</button>
+  </div>
+
+  <main class="site" id="site">
+    <div class="site-outro" id="outro">
+      <h1 class="hero" id="hero" aria-label="能动性 + 养成系 + 执行力 = 无限可能！">
+        <span class="hero-line hero-line--result"><span class="prompt">›</span><span class="op">=</span><span class="em">无限可能！</span><span class="caret"></span></span>
+      </h1>
+    </div>
+
+        <section class="home" id="home" aria-label="首页">
+      <p class="home-hello"><span>你好，</span><span>我是梁爽。</span></p>
+      <p class="home-tagline"><span>上海在读大一，</span><span>正在用 AI、内容和真实项目完成社会化成长。</span></p>
+      <div class="numbers" aria-label="关键数字">
+        <div class="num">
+          <span class="num-value">2100km</span>
+          <span class="num-label">18岁骑行西藏</span>
+        </div>
+        <div class="num">
+          <span class="num-value">199元</span>
+          <span class="num-label">我的社群与咨询</span>
+        </div>
+        <div class="num">
+          <span class="num-value">10,000粉</span>
+          <span class="num-label">健身与口播自媒体</span>
+        </div>
+        <div class="num">
+          <span class="num-value">25亿token</span>
+          <span class="num-label">AI重度依赖者</span>
+        </div>
+      </div>
+      <nav class="doors" aria-label="入口">
+        <button class="door" type="button" data-open="meet">
+          <span class="door-cn">和我相识</span><span class="door-emoji" aria-hidden="true">💃</span>
+        </button>
+        <button class="door" type="button" data-open="work">
+          <span class="door-cn">与我协作</span><span class="door-emoji" aria-hidden="true">💼</span>
+        </button>
+        <button class="door" type="button" data-open="play">
+          <span class="door-cn">与我玩耍</span><span class="door-emoji" aria-hidden="true">😄</span>
+        </button>
+      </nav>
+    </section>
+
+<section class="panel panel--snap" id="panel-meet" aria-hidden="true">
+      <div class="meet-chrome">
+        <button class="panel-back" type="button" data-close aria-label="返回">←</button>
+        <div class="meet-progress" id="meetProgress" aria-hidden="true">
+          <i class="is-on"></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+
+      <div class="meet-scroller" id="meetScroller">
+        <section class="meet-slide" data-meet-slide id="meetTypeSlide">
+          <div class="meet-slide-inner">
+            <p class="meet-type" id="meetType" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <section class="meet-slide" data-meet-slide id="meetStory1">
+          <div class="meet-slide-inner">
+            <p class="story-index">01 / 03</p>
+            <p class="story-time">18 岁</p>
+            <h3 class="story-title">骑行西藏 2100 公里</h3>
+            <p class="story-caption">自小身体羸弱，但我想挑战自己肉体的极限。</p>
+            <div class="photo-rail-wrap">
+              <div class="photo-rail" data-photo-rail>
+                <div class="photo-card">照片 1<br>骑行途中</div>
+                <div class="photo-card">照片 2<br>路上的你</div>
+                <div class="photo-card">照片 3<br>到达 / 风景</div>
+              </div>
+              <div class="photo-dots" data-photo-dots><i class="is-on"></i><i></i><i></i></div>
+              <p class="photo-hint">左右滑看图</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="meet-slide" data-meet-slide>
+          <div class="meet-slide-inner">
+            <p class="story-index">02 / 03</p>
+            <p class="story-time">19 岁</p>
+            <h3 class="story-title">有意识地习惯孤独</h3>
+            <p class="story-caption">一个人深漂、杭漂、沪漂。长时间独处独居——因为我需要极致的专注。</p>
+            <div class="photo-rail-wrap">
+              <div class="photo-rail" data-photo-rail>
+                <div class="photo-card">照片 1<br>深漂</div>
+                <div class="photo-card">照片 2<br>杭漂 / 沪漂</div>
+                <div class="photo-card">照片 3<br>独居日常</div>
+              </div>
+              <div class="photo-dots" data-photo-dots><i class="is-on"></i><i></i><i></i></div>
+              <p class="photo-hint">左右滑看图</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="meet-slide" data-meet-slide>
+          <div class="meet-slide-inner">
+            <p class="story-index">03 / 03</p>
+            <p class="story-time">进行中</p>
+            <h3 class="story-title">努力跳出学生思维</h3>
+            <p class="story-caption">主理社群与咨询，攒下四份工作经历，All in AI 与自媒体——我想成为一个社会化完全的人。</p>
+            <div class="photo-rail-wrap">
+              <div class="photo-rail" data-photo-rail>
+                <div class="photo-card">照片 1<br>社群</div>
+                <div class="photo-card">照片 2<br>自媒体 / 口播</div>
+                <div class="photo-card">照片 3<br>工作现场</div>
+              </div>
+              <div class="photo-dots" data-photo-dots><i class="is-on"></i><i></i><i></i></div>
+              <p class="photo-hint">左右滑看图</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="meet-slide" data-meet-slide id="meetCloudSlide">
+          <div class="meet-slide-inner">
+            <h3 class="cloud-head">我最近在做</h3>
+            <p class="cloud-sub">字越大，越是我现在的重心。</p>
+            <div class="wordcloud" id="wordcloud" aria-hidden="true"></div>
+          </div>
+        </section>
+
+        <section class="meet-slide" data-meet-slide>
+          <div class="meet-slide-inner">
+            <p class="pass-label">接下来要去哪</p>
+            <div class="boarding-pass" aria-label="未来登机牌">
+              <div class="pass-top">
+                <div class="pass-airline"><span>LS WITH YOU</span><span>BOARDING PASS</span></div>
+                <div class="pass-route">
+                  <div class="pass-from">
+                    <span class="pass-code">NOW</span>
+                    <span class="pass-city">梁爽 · 上海</span>
+                  </div>
+                  <div class="pass-plane">···· → ····</div>
+                  <div class="pass-to">
+                    <span class="pass-code">DN</span>
+                    <span class="pass-city">数字游民</span>
+                  </div>
+                </div>
+              </div>
+              <div class="pass-mid">
+                <div class="pass-field"><b>航班</b><span>LS · 2026</span></div>
+                <div class="pass-field"><b>登机口</b><span>毕业前</span></div>
+                <div class="pass-field"><b>座位</b><span>小而美</span></div>
+              </div>
+              <div class="pass-bottom">
+                <b>经停</b>
+                <div class="pass-stops">
+                  <i>核心竞争力</i>
+                  <i>个人品牌</i>
+                  <i>学英语</i>
+                  <i>跨国际</i>
+                  <i>好机会</i>
+                </div>
+              </div>
+            </div>
+            <p class="pass-note">毕业前，掌握独立生存、流浪全球的能力与谈资。</p>
+          </div>
+        </section>
+      </div>
+
+      <p class="meet-guide" id="meetGuide" aria-label="上滑继续">↑</p>
+    </section>
+
+    <section class="panel panel--snap" id="panel-work" aria-hidden="true">
+      <div class="meet-chrome">
+        <button class="panel-back" type="button" data-close aria-label="返回">←</button>
+        <div class="meet-progress" id="workProgress" aria-hidden="true">
+          <i class="is-on"></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+
+      <div class="meet-scroller" id="workScroller">
+        <section class="meet-slide" data-work-slide id="workTypeSlide">
+          <div class="meet-slide-inner">
+            <p class="meet-type" id="workType" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <section class="meet-slide" data-work-slide id="workSkillSlide">
+          <div class="meet-slide-inner">
+            <h2 class="work-head">如果你需要我</h2>
+            <ul class="skill-list" id="skillList">
+              <li class="skill-row" data-skill="content">
+                <span class="skill-tag">内容</span>
+                <span class="skill-copy">骑行片约 180 万播放，带动多条商务合作。</span>
+              </li>
+              <li class="skill-row" data-skill="ops">
+                <span class="skill-tag">运营</span>
+                <span class="skill-copy">付费社群 100+ 人，超三个月，沉淀信任与更高交付。</span>
+              </li>
+              <li class="skill-row" data-skill="tech">
+                <span class="skill-tag">技术</span>
+                <span class="skill-copy">AI 获客提速；黑客松负责前端与原型。</span>
+              </li>
+              <li class="skill-row" data-skill="product">
+                <span class="skill-tag">产品</span>
+                <span class="skill-copy">咨询包 69→199，帮大学生挖真实需求。</span>
+              </li>
+            </ul>
+            <p class="work-hint">按住一条，左右滑看成果</p>
+          </div>
+        </section>
+
+        <section class="meet-slide" data-work-slide id="workSkillMoreSlide">
+          <div class="meet-slide-inner">
+            <p class="work-kicker">还有这些</p>
+            <ul class="skill-list skill-list--soft" id="skillListMore">
+              <li class="skill-row" data-skill="mkt">
+                <span class="skill-tag">营销</span>
+                <span class="skill-copy">社群介绍片引流近几十人。</span>
+              </li>
+              <li class="skill-row" data-skill="design">
+                <span class="skill-tag">设计</span>
+                <span class="skill-copy">个人站推特约 2 万浏览，拓开圈子。</span>
+              </li>
+              <li class="skill-row" data-skill="project">
+                <span class="skill-tag">项目</span>
+                <span class="skill-copy">KOSX 小程序：PRD → 内测，即将上线。</span>
+              </li>
+              <li class="skill-row" data-skill="finance">
+                <span class="skill-tag">财务</span>
+                <span class="skill-copy">9.9 试错止损，改到可持续的 199。</span>
+              </li>
+              <li class="skill-row" data-skill="edu">
+                <span class="skill-tag">教育</span>
+                <span class="skill-copy">10 天社会化成长实验进行中。</span>
+              </li>
+            </ul>
+            <p class="work-hint">同样可以左右滑看成果</p>
+          </div>
+        </section>
+
+        <section class="meet-slide" data-work-slide>
+          <div class="meet-slide-inner">
+            <p class="work-kicker">一起学到的</p>
+            <h2 class="work-head" style="margin-bottom:1.35rem;">我希望和你一起<br>长出这些见识</h2>
+            <ul class="learn-list">
+              <li>开拓眼界<small>看见更大的世界怎么运转——行业、城市、人。</small></li>
+              <li>商业世界<small>真实需求、定价、交付，钱和信任怎么流动。</small></li>
+              <li>现场感<small>真正的项目、真正的压力，而不是只在教室里想象。</small></li>
+              <li>被带一把<small>我还在见世面；如果你愿意给机会，我认真接。</small></li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="meet-slide" data-work-slide>
+          <div class="meet-slide-inner">
+            <p class="work-kicker">目前业务</p>
+            <div class="biz-stack">
+              <article class="biz-item">
+                <p class="biz-label">01 · 可购买</p>
+                <p class="offer-price">¥199</p>
+                <h3 class="offer-title">1v1 咨询</h3>
+                <p class="offer-desc">面向需要咨询的大学生：挖内心真实需求，补上我知道的信息差。</p>
+              </article>
+              <article class="biz-item">
+                <p class="biz-label">02 · 可购买</p>
+                <p class="offer-price">¥199</p>
+                <h3 class="offer-title">成长社群</h3>
+                <p class="offer-desc">本人主理的付费社群。答疑、知识库、同路人。长期一起往前走。</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="meet-slide" data-work-slide>
+          <div class="meet-slide-inner">
+            <p class="work-kicker">去过的现场</p>
+            <h2 class="work-head" style="margin-bottom:1.15rem;">活动照片墙</h2>
+            <div class="event-rail" id="eventRail" aria-label="活动照片，左右滑">
+              <div class="event-card">
+                <img src="assets/events/7.11天策线下ai轻创业活动.jpg" alt="天策线下 AI 轻创业活动" loading="lazy" />
+                <strong>天策线下 AI 轻创业</strong><span>7.11</span>
+              </div>
+              <div class="event-card">
+                <img src="assets/events/7.24人生玩家创始人生日会.jpg" alt="人生玩家创始人生日会" loading="lazy" />
+                <strong>人生玩家创始人生日会</strong><span>7.24</span>
+              </div>
+              <div class="event-card">
+                <img src="assets/events/7.27出海AI硬件闭门会.jpg" alt="出海 AI 硬件闭门会" loading="lazy" />
+                <strong>出海 AI 硬件闭门会</strong><span>7.27</span>
+              </div>
+              <div class="event-card">
+                <img src="assets/events/8.8KOSX华强北调研.jpg" alt="KOSX 华强北调研" loading="lazy" />
+                <strong>KOSX 华强北调研</strong><span>8.8</span>
+              </div>
+              <div class="event-card">
+                <img src="assets/events/8.11%20参观香港KOS公司.jpg" alt="参观香港 KOS 公司" loading="lazy" />
+                <strong>参观香港 KOS</strong><span>8.11</span>
+              </div>
+              <div class="event-card">
+                <img src="assets/events/8.15%20KOSX杭州面基局.jpg" alt="KOSX 杭州面基局" loading="lazy" />
+                <strong>KOSX 杭州面基局</strong><span>8.15</span>
+              </div>
+              <div class="event-card">
+                <img src="assets/events/9.29泽德科技校园分享.jpg" alt="泽德科技校园分享" loading="lazy" />
+                <strong>泽德科技校园分享</strong><span>9.29</span>
+              </div>
+            </div>
+            <p class="work-hint">左右滑看更多</p>
+          </div>
+        </section>
+
+        <section class="meet-slide" data-work-slide id="workLinkSlide">
+          <div class="meet-slide-inner work-link-inner">
+            <button class="link-cta" id="linkCta" type="button">和我链接</button>
+          </div>
+        </section>
+      </div>
+
+      <div class="skill-sheet" id="skillSheet" aria-hidden="true">
+        <div class="skill-sheet-top">
+          <span class="skill-sheet-tag" id="skillSheetTag">内容</span>
+          <button class="skill-sheet-back" type="button" id="skillSheetBack" aria-label="返回清单">→</button>
+        </div>
+        <h3 class="skill-sheet-title" id="skillSheetTitle">内容创作</h3>
+        <p class="skill-sheet-lead" id="skillSheetLead">把一件事讲清楚、拍出来、发出去。</p>
+        <div class="skill-proof" id="skillProof">
+          <div class="skill-proof-card"><strong>成果占位</strong><span>答完 16 维问题后，这里换成你的真实项目 / 截图 / 数字。</span></div>
+          <div class="skill-proof-card"><strong>再一条证据</strong><span>可选：合作方原话、作品链接、现场照片。</span></div>
+        </div>
+        <p class="skill-sheet-tip">← 再滑一下，或点右上角回到清单</p>
+      </div>
+
+      <p class="meet-guide" id="workGuide" aria-label="上滑继续">↑</p>
+    </section>
+
+        <section class="panel panel--snap" id="panel-play" aria-hidden="true">
+      <div class="meet-chrome">
+        <button class="panel-back" type="button" data-close aria-label="返回">←</button>
+        <div class="meet-progress" id="playProgress" aria-hidden="true">
+          <i class="is-on"></i><i></i><i></i><i></i>
+        </div>
+      </div>
+
+      <div class="meet-scroller" id="playScroller">
+        <section class="meet-slide" data-play-slide id="playTypeSlide">
+          <div class="meet-slide-inner">
+            <p class="meet-type" id="playType" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <section class="meet-slide" data-play-slide id="playMapSlide">
+          <div class="meet-slide-inner">
+            <div class="china-map-wrap">
+              <div class="china-map-host" id="chinaMapHost" aria-label="中国省份地图 · 我去过的地方"></div>
+            </div>
+            <p class="map-note" id="playMapHint">点黑省，看一张路上的照片</p>
+          </div>
+        </section>
+
+        <section class="meet-slide" data-play-slide id="playInterestSlide">
+          <div class="meet-slide-inner ring-page">
+            <p class="ring-eyebrow">或许你也会感兴趣？</p>
+            <div class="ring-stage" id="ringStage" aria-label="兴趣扇形图环" role="group">
+              <div class="ring-viewport">
+                <div class="ring-fan" id="interestRing">
+                  <article class="ring-card" data-i="0" style="--i:0" data-name="阅读" data-tip="纸页和屏幕都读。" data-photo="" role="img" aria-label="阅读"></article>
+                  <article class="ring-card" data-i="1" style="--i:1" data-name="观影" data-tip="电影当别人的人生预演。" data-photo="" role="img" aria-label="观影"></article>
+                  <article class="ring-card" data-i="2" style="--i:2" data-name="摄影" data-tip="用镜头记路过的光。" data-photo="" role="img" aria-label="摄影"></article>
+                  <article class="ring-card" data-i="3" style="--i:3" data-name="绘画" data-tip="手比嘴慢，但更诚实。" data-photo="" role="img" aria-label="绘画"></article>
+                  <article class="ring-card" data-i="4" style="--i:4" data-name="骑行" data-tip="身体也要被挑战。" data-photo="" role="img" aria-label="骑行"></article>
+                  <article class="ring-card" data-i="5" style="--i:5" data-name="健身" data-tip="把状态练出来。" data-photo="" role="img" aria-label="健身"></article>
+                  <article class="ring-card" data-i="6" style="--i:6" data-name="口播" data-tip="对着空气把话说清楚。" data-photo="" role="img" aria-label="口播"></article>
+                </div>
+              </div>
+            </div>
+            <svg class="ring-arrow" viewBox="0 0 48 28" fill="none" aria-hidden="true">
+              <path d="M40 8 C 28 4, 16 6, 8 14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M12 8 L7 15 L15 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <p class="ring-tip" id="ringTip">阅读 · 纸页和屏幕都读。</p>
+          </div>
+        </section>
+
+        <section class="meet-slide" data-play-slide id="playGoalsSlide">
+          <div class="meet-slide-inner">
+            <div class="pin-board" id="pinBoard" aria-label="愿望钉子路线图">
+              <svg class="pin-routes" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <!-- 虚线走画面中部走廊；文字全部落在钉子外侧 -->
+                <path class="pin-seg" data-seg="0" d="M18 12 C 42 14, 62 20, 80 30"/>
+                <path class="pin-seg" data-seg="1" d="M80 30 C 58 38, 38 46, 20 54"/>
+                <path class="pin-seg" data-seg="2" d="M20 54 C 42 60, 62 66, 80 74"/>
+                <path class="pin-seg" data-seg="3" d="M80 74 C 64 82, 58 88, 52 94"/>
+              </svg>
+
+              <div class="pin-node" data-i="0" style="left:18%; top:12%; --twist:-14deg">
+                <i class="pin-nail" aria-hidden="true"></i>
+                <div class="pin-label is-s">
+                  <span class="pin-when">这个寒假</span>
+                  <span class="pin-what">去埃及</span>
+                </div>
+              </div>
+              <div class="pin-node" data-i="1" style="left:80%; top:30%; --twist:10deg">
+                <i class="pin-nail" aria-hidden="true"></i>
+                <div class="pin-label is-ne">
+                  <span class="pin-when">两年内</span>
+                  <span class="pin-what">英语学到极致</span>
+                </div>
+              </div>
+              <div class="pin-node" data-i="2" style="left:20%; top:54%; --twist:-8deg">
+                <i class="pin-nail" aria-hidden="true"></i>
+                <div class="pin-label is-nw">
+                  <span class="pin-when">四年内</span>
+                  <span class="pin-what">赚够赎身钱</span>
+                  <span class="pin-sub">成为数字游民</span>
+                </div>
+              </div>
+              <div class="pin-node" data-i="3" style="left:80%; top:74%; --twist:12deg">
+                <i class="pin-nail" aria-hidden="true"></i>
+                <div class="pin-label is-ne">
+                  <span class="pin-when">五年内</span>
+                  <span class="pin-what">完成大铁 3216</span>
+                </div>
+              </div>
+              <div class="pin-node" data-i="4" style="left:52%; top:94%; --twist:-6deg">
+                <i class="pin-nail" aria-hidden="true"></i>
+                <div class="pin-label is-nw">
+                  <span class="pin-when">十年内</span>
+                  <span class="pin-what">爬珠峰</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <p class="meet-guide" id="playGuide" aria-label="上滑继续">↑</p>
+    </section>
+
+<div class="city-sheet" id="citySheet" aria-hidden="true">
+      <div class="city-card" role="dialog" aria-label="城市照片">
+        <div class="sheet-head">
+          <h3 id="cityName">城市</h3>
+          <button class="sheet-x" id="cityClose" type="button" aria-label="关闭">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <div class="city-photo" id="cityPhoto">照片占位</div>
+        <p id="cityBlurb">一段路上的话，待你补。</p>
+      </div>
+    </div>
+
+    <div class="link-sheet" id="linkSheet" aria-hidden="true">
+      <div class="link-card" role="dialog" aria-label="和我链接">
+        <div class="sheet-head">
+          <h3>和我链接</h3>
+          <button class="sheet-x" id="linkClose" type="button" aria-label="关闭">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <ul class="link-list">
+          <li>
+            <a class="link-item" href="https://x.com/liangshuang2026" target="_blank" rel="noopener noreferrer" aria-label="X @liangshuang2026">
+              <span class="link-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/></svg>
+              </span>
+              <span class="link-body"><span class="link-main">@liangshuang2026</span></span>
+            </a>
+          </li>
+          <li>
+            <button class="link-item" type="button" data-copy="梁爽withyou" aria-label="视频号 梁爽withyou">
+              <span class="link-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="5" width="18" height="14" rx="3"/>
+                  <path d="M10 9.5v5l5-2.5-5-2.5z" fill="currentColor" stroke="none"/>
+                </svg>
+              </span>
+              <span class="link-body">
+                <span class="link-main">梁爽withyou</span>
+              </span>
+            </button>
+          </li>
+          <li>
+            <a class="link-item" href="mailto:helloliangshuang@gmail.com" aria-label="邮箱 helloliangshuang@gmail.com">
+              <span class="link-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="5" width="18" height="14" rx="2"/>
+                  <path d="M3 7l9 7 9-7"/>
+                </svg>
+              </span>
+              <span class="link-body"><span class="link-main">helloliangshuang@gmail.com</span></span>
+            </a>
+          </li>
+          <li>
+            <button class="link-item" type="button" data-copy="LSwithyou2026" aria-label="微信 LSwithyou2026">
+              <span class="link-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M9.5 4C5.9 4 3 6.5 3 9.6c0 1.8 1 3.4 2.5 4.4L5 16.2l2.3-1.1c.7.2 1.4.3 2.2.3.2 0 .5 0 .7 0-.1-.4-.2-.8-.2-1.2 0-3.1 2.9-5.6 6.4-5.6.2 0 .4 0 .6 0C16.3 5.7 13.2 4 9.5 4zm-2.2 2.8c.5 0 .9.4.9.9s-.4.9-.9.9-.9-.4-.9-.9.4-.9.9-.9zm4.5 0c.5 0 .9.4.9.9s-.4.9-.9.9-.9-.4-.9-.9.4-.9.9-.9z"/>
+                  <path d="M16.5 9.5c-2.9 0-5.3 2-5.3 4.5s2.4 4.5 5.3 4.5c.5 0 1-.1 1.5-.2l1.8.9-.4-1.5c1.1-.8 1.8-1.9 1.8-3.2 0-2.5-2.4-4.5-5.2-4.5zm-1.7 3.2c.3 0 .6.3.6.6s-.3.6-.6.6-.6-.3-.6-.6.3-.6.6-.6zm3.4 0c.3 0 .6.3.6.6s-.3.6-.6.6-.6-.3-.6-.6.3-.6.6-.6z"/>
+                </svg>
+              </span>
+              <span class="link-body">
+                <span class="link-main">LSwithyou2026</span>
+                <span class="link-note">备注来意，否则不予通过</span>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script>
+  (() => {
+    // [text, hold seconds, variant]. Holds shrink in the middle (fast cuts), then stretch out (deceleration).
+    const WORDS = [
+      ["Hello",           0.20],
+      ["你好",             0.18, "cjk"],
+      ["黑客松",           0.16, "cjk"],
+      ["自媒体",           0.15, "cjk"],
+      ["Build in Public", 0.17],
+      ["野路子",           0.15, "cjk"],
+      ["INTJ",            0.14, "outline"],
+      ["AI-Native",       0.14],
+      ["个人IP",           0.15, "cjk accent"],
+      ["爱折腾",           0.14, "cjk"],
+      ["上海大一",          0.15, "cjk"],
+      ["Generalist",      0.18],
+      ["野心家",           0.28, "cjk"],
+    ];
+
+    // ?t=2.8 freezes the intro; ?home=1 skips splash and lands on home
+    const params = new URLSearchParams(location.search);
+    const freezeAt = parseFloat(params.get("t"));
+    const jumpHome = params.get("home") === "1" || params.get("home") === "true";
+
+    const splash = document.getElementById("splash");
+    const stage = document.getElementById("stage");
+    const nameEl = document.getElementById("name");
+    const site = document.getElementById("site");
+    const skipBtn = document.getElementById("skip");
+    const outro = document.getElementById("outro");
+    const home = document.getElementById("home");
+    let homeShown = false;
+    let playTypingLocked = false;
+    let playPhase = "free"; // typing | map | free
+    let playTypeTl = null;
+    let chinaMapReady = false;
+    const PLAY_LINES = ["工作之外，", "我这样活着。"];
+
+    const showHome = () => {
+      if (homeShown) return;
+      homeShown = true;
+      outro.classList.add("is-gone");
+      home.classList.add("is-in");
+    };
+
+    const finish = () => {
+      splash.remove();
+      site.classList.add("is-revealed");
+      document.body.classList.remove("is-intro");
+      window.removeEventListener("keydown", onIntroKey);
+      // Hold on「无限可能！」then land on the business-card home
+      if (jumpHome) {
+        outro.style.transition = "none";
+        home.style.transition = "none";
+        showHome();
+      } else {
+        setTimeout(showHome, 900);
+      }
+    };
+
+    const panels = {
+      meet: document.getElementById("panel-meet"),
+      work: document.getElementById("panel-work"),
+      play: document.getElementById("panel-play"),
+    };
+    const meetScroller = document.getElementById("meetScroller");
+    const meetGuide = document.getElementById("meetGuide");
+    const meetProgress = document.getElementById("meetProgress");
+    const meetSlides = [...document.querySelectorAll("[data-meet-slide]")];
+    const meetTypeEl = document.getElementById("meetType");
+    const meetStory1 = document.getElementById("meetStory1");
+    const progressDots = meetProgress ? [...meetProgress.children] : [];
+    const workScroller = document.getElementById("workScroller");
+    const workGuide = document.getElementById("workGuide");
+    const workProgress = document.getElementById("workProgress");
+    const workSlides = [...document.querySelectorAll("[data-work-slide]")];
+    const workDots = workProgress ? [...workProgress.children] : [];
+    const skillSheet = document.getElementById("skillSheet");
+    let workTypingLocked = false;
+    let workTypeTl = null;
+    let workPhase = "free";
+    const WORK_LINES = ["我想和你", "一起开拓更多的可能性。"];
+    const SKILL_DATA = {
+      content: {
+        tag: "内容",
+        title: "内容创作",
+        lead: "骑行 Vlog 与 AI 口播自媒体——把经历和观点做成能传播、能成交的内容。",
+        proofs: [
+          ["长途骑行 Vlog", "全网约 180 万播放；接到蓝牙耳机、AI 眼镜、饮食相机 3 条商务合作。"],
+          ["AI 口播自媒体", "全网约 2 万播放，近 1 万赞、1 万收藏；带动 5～6 家商单（PPT、AI 漫剧小程序、抖音商城 App、AI 办公 App 等）。"],
+        ],
+      },
+      ops: {
+        tag: "运营",
+        title: "运营",
+        lead: "把付费社群从「进群」做成「信任」——再往上交付。",
+        proofs: [
+          ["付费社群", "累计 100+ 人，运营超过三个月。"],
+          ["信任与交付", "成员建立深度信任；其中一部分进入价格更高的交付。"],
+        ],
+      },
+      mkt: {
+        tag: "营销",
+        title: "市场营销",
+        lead: "对准人群拍内容，把「想了解」变成后台真实流量。",
+        proofs: [
+          ["社群介绍片", "瞄准追求活人感社群、想了解 AI 的人；片中展示社群反馈与评价。"],
+          ["引流结果", "后台引流近几十人。"],
+        ],
+      },
+      product: {
+        tag: "产品",
+        title: "产品",
+        lead: "把咨询做成可迭代的产品：定价、用户、价值主张一起打磨。",
+        proofs: [
+          ["咨询包定价", "从 69 → 109 → 159 → 199，随成熟度逐步上调。"],
+          ["用户与价值", "主要服务大学生：挖掘内心真实需求，补上信息差。"],
+        ],
+      },
+      tech: {
+        tag: "技术",
+        title: "技术 · AI",
+        lead: "用自动化和工作流提速；也在真实团队里做前端与原型协作。",
+        proofs: [
+          ["AI 获客半自动流程", "从一天找 2 位客户，做到约 2 分钟挖掘 20 位香港决策高管信息。"],
+          ["银行 Agent 黑客松", "负责前端设计、部分 PRD、录演示、可点击原型，并用 GitHub 与团队协作。"],
+        ],
+      },
+      design: {
+        tag: "设计",
+        title: "设计",
+        lead: "自己定审美——不为堆满，只为极简、可社交、像认真做过。",
+        proofs: [
+          ["个人网站（上一版）", "推特约 2 万浏览；帮我认识更多厉害的人、拓开圈子。"],
+          ["这一版", "继续自定审美：极简苹果风，不再追求把所有东西都塞上去。"],
+        ],
+      },
+      project: {
+        tag: "项目",
+        title: "项目管理",
+        lead: "从 PRD 推到内测交付——在小团队里扛主链路。",
+        proofs: [
+          ["KOSX 小程序", "社群附属小程序；周期约一个半月，5 人团队。"],
+          ["我的职责", "主力负责 PRD 撰写到开发内测；交付物为可上线的小程序，即将正式上线。"],
+        ],
+      },
+      finance: {
+        tag: "财务",
+        title: "财务 · 定价",
+        lead: "不辜负别人，也不让自己吃亏——错了就止损，对了就调价。",
+        proofs: [
+          ["定价原则", "社群、咨询、内容均自己定价：不辜负对方，也不自我亏待。"],
+          ["止损与迭代", "9.9 社群发现精力不够、模式不对 → 立刻改做 199；咨询随成熟度从低价逐步上涨。"],
+        ],
+      },
+      edu: {
+        tag: "教育",
+        title: "教育培训",
+        lead: "用真实实验带人建立职业化理解，并在 AI 方向里练。",
+        proofs: [
+          ["10 天社会化成长实验", "进行中：帮助参与者建立职业化理解。"],
+          ["落地方向", "在 AI 方向投递与行动，去真实社会里磨练。"],
+        ],
+      },
+    };
+    const playScroller = document.getElementById("playScroller");
+    const playGuide = document.getElementById("playGuide");
+    const playProgress = document.getElementById("playProgress");
+    const playSlides = [...document.querySelectorAll("[data-play-slide]")];
+    const playDots = playProgress ? [...playProgress.children] : [];
+    const citySheet = document.getElementById("citySheet");
+    const PROVINCES = {
+      "北京": { name: "北京", blurb: "北京。照片待补。", photo: "北京 · 照片占位" },
+      "天津": { name: "天津", blurb: "天津。照片待补。", photo: "天津 · 照片占位" },
+      "上海": { name: "上海", blurb: "上海 · 沪漂。照片待补。", photo: "上海 · 照片占位" },
+      "浙江": { name: "浙江", blurb: "杭州 · 台州。照片待补。", photo: "浙江 · 照片占位" },
+      "广东": { name: "广东", blurb: "广州。照片待补。", photo: "广东 · 照片占位" },
+      "四川": { name: "四川", blurb: "成都 · 318 起点。照片待补。", photo: "四川 · 照片占位" },
+      "西藏": { name: "西藏", blurb: "拉萨 · 318 终点。照片待补。", photo: "西藏 · 照片占位" },
+      "云南": { name: "云南", blurb: "大理 · 昆明。照片待补。", photo: "云南 · 照片占位" },
+      "香港": { name: "香港", blurb: "香港。照片待补。", photo: "香港 · 照片占位" },
+    };
+
+    let cloudPlayed = false;
+    let typeTl = null;
+    let typingLocked = false;
+
+    // 「我生来就是为了挑战极限」节奏更顺；若要更克制可改成「我生来，是为了挑战极限。」
+    const MEET_LINE = "我生来就是为了挑战极限。";
+
+    const CLOUD_WORDS = [
+      ["个人品牌", 1],
+      ["电子名片", 1],
+      ["自媒体", 2],
+      ["社群", 2],
+      ["学英语", 2],
+      ["AI", 2],
+      ["求职实习", 3],
+      ["口播", 3],
+      ["健身", 3],
+      ["咨询", 3],
+      ["跨国际", 3],
+      ["内容创作", 4],
+      ["黑客松", 4],
+    ];
+
+    const playCloud = () => {
+      if (cloudPlayed) return;
+      const cloud = document.getElementById("wordcloud");
+      if (!cloud) return;
+      cloudPlayed = true;
+      cloud.innerHTML = "";
+      const nodes = CLOUD_WORDS.map(([text, w]) => {
+        const el = document.createElement("span");
+        el.className = "w" + w;
+        el.textContent = text;
+        cloud.appendChild(el);
+        return el;
+      });
+      if (!window.gsap) {
+        nodes.forEach(el => { el.style.opacity = "1"; });
+        return;
+      }
+      nodes.forEach((el, i) => {
+        gsap.fromTo(el,
+          { opacity: 0, scale: 0.35, y: 18 },
+          {
+            opacity: 1, scale: 1, y: 0,
+            duration: 0.55, delay: 0.05 + i * 0.05, ease: "back.out(1.6)",
+            onComplete: () => {
+              gsap.to(el, {
+                y: (Math.random() * 10 - 5),
+                x: (Math.random() * 8 - 4),
+                duration: 2.6 + Math.random() * 1.4,
+                yoyo: true,
+                repeat: -1,
+                ease: "sine.inOut",
+              });
+            },
+          }
+        );
+      });
+    };
+
+    const goToStory1 = () => {
+      typingLocked = false;
+      meetGuide.classList.remove("is-hide");
+      if (meetStory1) {
+        meetStory1.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      setTimeout(updateMeetProgress, 420);
+    };
+
+    const playMeetTyping = () => {
+      if (!meetTypeEl) return;
+      if (typeTl) { typeTl.kill(); typeTl = null; }
+      meetTypeEl.innerHTML = "";
+      const chars = [...MEET_LINE].map(c => {
+        const s = document.createElement("span");
+        s.className = "ch";
+        s.textContent = c;
+        meetTypeEl.appendChild(s);
+        return s;
+      });
+      const caret = document.createElement("span");
+      caret.className = "meet-caret";
+      meetTypeEl.appendChild(caret);
+
+      typingLocked = true;
+      meetGuide.classList.add("is-hide");
+      meetScroller.scrollTop = 0;
+
+      if (!window.gsap) {
+        chars.forEach(c => c.classList.add("is-on"));
+        caret.classList.add("is-on");
+        setTimeout(goToStory1, 900);
+        return;
+      }
+
+      typeTl = gsap.timeline({
+        onComplete: goToStory1,
+      });
+      typeTl.set(caret, { opacity: 1 }, 0.15);
+      let t = 0.35;
+      chars.forEach(ch => {
+        typeTl.set(ch, { opacity: 1 }, t);
+        t += 0.07;
+      });
+      // 光标再闪两下，再跳进照片墙
+      typeTl.to(caret, { opacity: 0, duration: 0.01, delay: 0.28 }, t)
+        .to(caret, { opacity: 1, duration: 0.01, delay: 0.28 })
+        .to(caret, { opacity: 0, duration: 0.01, delay: 0.28 })
+        .to(caret, { opacity: 1, duration: 0.01, delay: 0.28 })
+        .to({}, { duration: 0.35 });
+    };
+
+    const updateMeetProgress = () => {
+      if (!meetScroller || !meetSlides.length) return;
+      const top = meetScroller.scrollTop;
+      const h = meetScroller.clientHeight;
+      let idx = 0;
+      meetSlides.forEach((slide, i) => {
+        if (slide.offsetTop - top <= h * 0.45) idx = i;
+      });
+      progressDots.forEach((d, i) => d.classList.toggle("is-on", i === idx));
+      // 打字页不显示「上滑」；进入故事后显示；继续滑再藏
+      if (idx === 0) meetGuide.classList.add("is-hide");
+      else if (idx === 1 && !typingLocked) meetGuide.classList.remove("is-hide");
+      else if (idx > 1) meetGuide.classList.add("is-hide");
+      if (meetSlides[idx] && meetSlides[idx].id === "meetCloudSlide") playCloud();
+    };
+
+    document.querySelectorAll("[data-photo-rail]").forEach(rail => {
+      const dots = rail.parentElement.querySelectorAll("[data-photo-dots] i");
+      rail.addEventListener("scroll", () => {
+        const i = Math.round(rail.scrollLeft / Math.max(rail.clientWidth * 0.78, 1));
+        dots.forEach((d, n) => d.classList.toggle("is-on", n === i));
+      }, { passive: true });
+    });
+
+    const updateWorkProgress = () => {
+      if (!workScroller || !workSlides.length) return;
+      const top = workScroller.scrollTop;
+      const h = workScroller.clientHeight;
+      let idx = 0;
+      workSlides.forEach((slide, i) => {
+        if (slide.offsetTop - top <= h * 0.45) idx = i;
+      });
+      workDots.forEach((d, i) => d.classList.toggle("is-on", i === idx));
+      if (workTypingLocked || workPhase !== "free") workGuide.classList.add("is-hide");
+      else if (idx === 1 || idx === 2) workGuide.classList.remove("is-hide");
+      else workGuide.classList.add("is-hide");
+    };
+
+    const goToWorkSkills = () => {
+      workPhase = "skills";
+      const slide = document.getElementById("workSkillSlide");
+      if (slide) {
+        workScroller.scrollTop = slide.offsetTop;
+        slide.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      setTimeout(() => {
+        workPhase = "free";
+        workTypingLocked = false;
+        workGuide.classList.remove("is-hide");
+        updateWorkProgress();
+      }, 520);
+    };
+
+    const playWorkTyping = () => {
+      const typeEl = document.getElementById("workType");
+      if (!typeEl) return;
+      if (workTypeTl) { workTypeTl.kill(); workTypeTl = null; }
+      typeEl.innerHTML = "";
+      workTypingLocked = true;
+      workPhase = "typing";
+      workGuide.classList.add("is-hide");
+      workScroller.scrollTop = 0;
+
+      const caret = document.createElement("span");
+      caret.className = "meet-caret";
+      const lineWraps = [];
+      const charLines = WORK_LINES.map(line => {
+        const wrap = document.createElement("span");
+        wrap.style.display = "block";
+        const chars = [...line].map(c => {
+          const s = document.createElement("span");
+          s.className = "ch";
+          s.textContent = c;
+          wrap.appendChild(s);
+          return s;
+        });
+        typeEl.appendChild(wrap);
+        lineWraps.push(wrap);
+        return chars;
+      });
+      lineWraps[0].insertBefore(caret, charLines[0][0]);
+
+      const placeCaretAfter = (node) => {
+        if (node && node.parentNode) node.parentNode.insertBefore(caret, node.nextSibling);
+      };
+
+      if (!window.gsap) {
+        charLines.flat().forEach(c => { c.style.opacity = "1"; });
+        placeCaretAfter(charLines.flat().at(-1));
+        caret.style.opacity = "1";
+        setTimeout(goToWorkSkills, 700);
+        return;
+      }
+
+      workTypeTl = gsap.timeline({ onComplete: goToWorkSkills });
+      workTypeTl.set(caret, { opacity: 1 }, 0.1);
+      let t = 0.28;
+      charLines.forEach((chars, li) => {
+        if (li > 0) {
+          workTypeTl.call(() => {
+            lineWraps[li].insertBefore(caret, chars[0] || null);
+          }, null, t);
+          t += 0.05;
+        }
+        chars.forEach(ch => {
+          workTypeTl.call(() => {
+            ch.style.opacity = "1";
+            placeCaretAfter(ch);
+          }, null, t);
+          t += 0.075;
+        });
+      });
+      // 末句停住，光标闪一下再进下一屏
+      workTypeTl.to(caret, { opacity: 0, duration: 0.01, delay: 0.35 }, t)
+        .to(caret, { opacity: 1, duration: 0.01, delay: 0.35 })
+        .to({}, { duration: 0.28 });
+    };
+
+    const openSkillSheet = (id, fromLeft) => {
+      const data = SKILL_DATA[id];
+      if (!data || !skillSheet) return;
+      document.getElementById("skillSheetTag").textContent = data.tag;
+      document.getElementById("skillSheetTitle").textContent = data.title;
+      document.getElementById("skillSheetLead").textContent = data.lead;
+      const proof = document.getElementById("skillProof");
+      proof.innerHTML = data.proofs.map(([t, s]) =>
+        `<div class="skill-proof-card"><strong>${t}</strong><span>${s}</span></div>`
+      ).join("");
+      skillSheet.classList.toggle("is-from-left", !!fromLeft);
+      // force reflow so direction class applies before open
+      void skillSheet.offsetWidth;
+      skillSheet.classList.add("is-open");
+      skillSheet.setAttribute("aria-hidden", "false");
+    };
+    const closeSkillSheet = () => {
+      if (!skillSheet) return;
+      skillSheet.classList.remove("is-open");
+      skillSheet.setAttribute("aria-hidden", "true");
+      setTimeout(() => skillSheet.classList.remove("is-from-left"), 420);
+    };
+    document.getElementById("skillSheetBack").addEventListener("click", closeSkillSheet);
+
+    // 清单行：左右滑打开全屏成果（主清单 +「还有这些」）
+    document.querySelectorAll(".skill-list").forEach(list => {
+      let startX = 0, startY = 0, row = null, locked = false;
+      list.addEventListener("pointerdown", e => {
+        row = e.target.closest(".skill-row");
+        if (!row) return;
+        startX = e.clientX;
+        startY = e.clientY;
+        locked = false;
+        row.setPointerCapture?.(e.pointerId);
+      });
+      list.addEventListener("pointermove", e => {
+        if (!row) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        if (!locked && Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.2) locked = true;
+        if (locked) {
+          e.preventDefault();
+          row.style.transform = `translateX(${Math.max(-48, Math.min(48, dx * 0.35))}px)`;
+        }
+      });
+      const end = e => {
+        if (!row) return;
+        const dx = e.clientX - startX;
+        const id = row.dataset.skill;
+        row.style.transform = "";
+        if (locked && Math.abs(dx) > 56) openSkillSheet(id, dx > 0);
+        row = null;
+        locked = false;
+      };
+      list.addEventListener("pointerup", end);
+      list.addEventListener("pointercancel", end);
+    });
+
+    // 成果页内再滑一下可划回清单
+    (() => {
+      if (!skillSheet) return;
+      let startX = 0, active = false;
+      skillSheet.addEventListener("pointerdown", e => {
+        if (e.target.closest("button")) return;
+        startX = e.clientX;
+        active = true;
+      });
+      skillSheet.addEventListener("pointerup", e => {
+        if (!active) return;
+        active = false;
+        const dx = e.clientX - startX;
+        if (Math.abs(dx) > 64) closeSkillSheet();
+      });
+      skillSheet.addEventListener("pointercancel", () => { active = false; });
+    })();
+
+    const updatePlayProgress = () => {
+      if (!playScroller || !playSlides.length) return;
+      const top = playScroller.scrollTop;
+      const h = playScroller.clientHeight;
+      let idx = 0;
+      playSlides.forEach((slide, i) => {
+        if (slide.offsetTop - top <= h * 0.45) idx = i;
+      });
+      playDots.forEach((d, i) => d.classList.toggle("is-on", i === idx));
+      if (playTypingLocked || playPhase !== "free") playGuide.classList.add("is-hide");
+      else if (idx >= 1) playGuide.classList.remove("is-hide");
+      else playGuide.classList.add("is-hide");
+      if (idx > 1) {
+        playGuide.classList.add("is-hide");
+        if (idx === 3) animateGoals();
+      }
+    };
+
+    const bindChinaPins = () => {
+      document.querySelectorAll("#chinaMapHost .prov.is-been").forEach(pin => {
+        const open = () => openCity(pin.dataset.short);
+        pin.addEventListener("click", e => {
+          e.stopPropagation();
+          open();
+        });
+        pin.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            open();
+          }
+        });
+      });
+    };
+
+    const loadChinaMap = () => new Promise(resolve => {
+      const host = document.getElementById("chinaMapHost");
+      if (!host) return resolve();
+      if (chinaMapReady) return resolve();
+      fetch("assets/china-map.svg?v=4")
+        .then(r => r.text())
+        .then(svg => {
+          host.innerHTML = svg;
+          chinaMapReady = true;
+          bindChinaPins();
+          resolve();
+        })
+        .catch(() => resolve());
+    });
+
+    const revealMapPins = () => {
+      const host = document.getElementById("chinaMapHost");
+      if (host) host.classList.remove("is-inked");
+      const pins = [...document.querySelectorAll("#chinaMapHost .prov.is-been")];
+      pins.forEach((p, i) => {
+        p.classList.remove("is-ready", "is-on");
+        setTimeout(() => p.classList.add("is-ready"), 80 + i * 70);
+      });
+      setTimeout(() => { if (host) host.classList.add("is-inked"); }, 120);
+    };
+
+    const goToPlayMap = async () => {
+      playPhase = "map";
+      await loadChinaMap();
+      const slide = document.getElementById("playMapSlide");
+      if (slide) {
+        playScroller.scrollTop = slide.offsetTop;
+        slide.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      setTimeout(() => {
+        revealMapPins();
+        playPhase = "free";
+        playTypingLocked = false;
+        playGuide.classList.remove("is-hide");
+        updatePlayProgress();
+      }, 500);
+    };
+
+    const playPlayIntro = () => {
+      const typeEl = document.getElementById("playType");
+      if (!typeEl) return;
+      if (playTypeTl) { playTypeTl.kill(); playTypeTl = null; }
+      typeEl.innerHTML = "";
+      playTypingLocked = true;
+      playPhase = "typing";
+      playGuide.classList.add("is-hide");
+      playScroller.scrollTop = 0;
+      loadChinaMap();
+
+      const caret = document.createElement("span");
+      caret.className = "meet-caret";
+      const lineWraps = [];
+      const charLines = PLAY_LINES.map(line => {
+        const wrap = document.createElement("span");
+        wrap.style.display = "block";
+        const chars = [...line].map(c => {
+          const s = document.createElement("span");
+          s.className = "ch";
+          s.textContent = c;
+          wrap.appendChild(s);
+          return s;
+        });
+        typeEl.appendChild(wrap);
+        lineWraps.push(wrap);
+        return chars;
+      });
+      // 光标从第一行开头跟着字走
+      lineWraps[0].insertBefore(caret, charLines[0][0]);
+
+      const placeCaretAfter = (node) => {
+        if (node && node.parentNode) node.parentNode.insertBefore(caret, node.nextSibling);
+      };
+
+      if (!window.gsap) {
+        charLines.flat().forEach(c => { c.style.opacity = "1"; });
+        placeCaretAfter(charLines.flat().at(-1));
+        caret.style.opacity = "1";
+        setTimeout(goToPlayMap, 700);
+        return;
+      }
+
+      playTypeTl = gsap.timeline({ onComplete: goToPlayMap });
+      playTypeTl.set(caret, { opacity: 1 }, 0.1);
+      let t = 0.28;
+      charLines.forEach((chars, li) => {
+        if (li > 0) {
+          // 换行：光标先落到下一行行首
+          playTypeTl.call(() => {
+            lineWraps[li].insertBefore(caret, chars[0] || null);
+          }, null, t);
+          t += 0.05;
+        }
+        chars.forEach(ch => {
+          playTypeTl.call(() => {
+            ch.style.opacity = "1";
+            placeCaretAfter(ch);
+          }, null, t);
+          t += 0.075;
+        });
+      });
+      // 结尾只闪一次（灭→亮）
+      playTypeTl.to(caret, { opacity: 0, duration: 0.01, delay: 0.32 }, t)
+        .to(caret, { opacity: 1, duration: 0.01, delay: 0.32 })
+        .to({}, { duration: 0.22 });
+    };
+
+    let goalsAnimated = false;
+    let goalsTl = null;
+
+    const animateGoals = () => {
+      if (goalsAnimated) return;
+      goalsAnimated = true;
+      const board = document.getElementById("pinBoard");
+      if (!board) return;
+      const nodes = [...board.querySelectorAll(".pin-node")];
+      const segs = [...board.querySelectorAll(".pin-seg")];
+
+      nodes.forEach(n => n.classList.remove("is-nailed", "is-said"));
+      segs.forEach(s => {
+        s.classList.remove("is-draw");
+        s.style.transition = "none";
+        s.style.strokeDashoffset = "";
+        const len = s.getTotalLength();
+        s.style.strokeDasharray = String(len);
+        s.style.strokeDashoffset = String(len);
+      });
+
+      const nail = (i) => {
+        nodes[i]?.classList.add("is-nailed");
+      };
+      const say = (i) => {
+        nodes[i]?.classList.add("is-said");
+      };
+      const drawSeg = (i, duration = 0.7) => new Promise(resolve => {
+        const s = segs[i];
+        if (!s) return resolve();
+        const len = s.getTotalLength();
+        s.classList.add("is-draw");
+        s.style.strokeDasharray = String(len);
+        s.style.strokeDashoffset = String(len);
+        void s.getBoundingClientRect();
+        if (window.gsap) {
+          gsap.to(s, {
+            strokeDashoffset: 0,
+            duration,
+            ease: "power1.inOut",
+            onComplete: () => {
+              // 画完后换成拙趣虚线外观
+              s.style.strokeDasharray = "2.2 7 4.5 9 2 8";
+              s.style.strokeDashoffset = "0";
+              resolve();
+            },
+          });
+        } else {
+          s.style.transition = `stroke-dashoffset ${duration}s ease-in-out`;
+          requestAnimationFrame(() => {
+            s.style.strokeDashoffset = "0";
+            setTimeout(() => {
+              s.style.strokeDasharray = "2.2 7 4.5 9 2 8";
+              resolve();
+            }, duration * 1000 + 30);
+          });
+        }
+      });
+
+      const run = async () => {
+        // 1) 左上角钉下 → 字浮现
+        nail(0);
+        await new Promise(r => setTimeout(r, 280));
+        say(0);
+        await new Promise(r => setTimeout(r, 420));
+        // 2..n) 虚线拐出 → 钉 → 字
+        for (let i = 0; i < segs.length; i++) {
+          await drawSeg(i, 0.75);
+          await new Promise(r => setTimeout(r, 120));
+          nail(i + 1);
+          await new Promise(r => setTimeout(r, 260));
+          say(i + 1);
+          await new Promise(r => setTimeout(r, 380));
+        }
+      };
+      run();
+    };
+
+    const resetWishMap = () => {
+      goalsAnimated = false;
+      if (goalsTl) { goalsTl.kill?.(); goalsTl = null; }
+      const board = document.getElementById("pinBoard");
+      if (!board) return;
+      board.querySelectorAll(".pin-node").forEach(n => n.classList.remove("is-nailed", "is-said"));
+      board.querySelectorAll(".pin-seg").forEach(s => {
+        if (window.gsap) gsap.killTweensOf(s);
+        s.classList.remove("is-draw");
+        s.style.transition = "none";
+        s.style.strokeDashoffset = "";
+        s.style.strokeDasharray = "2.2 7 4.5 9 2 8";
+        s.style.opacity = "";
+      });
+    };
+
+    // 兴趣：径向扇形环（俯视截取正下方一张完整图 + 两侧斜角）
+    (() => {
+      const stage = document.getElementById("ringStage");
+      const fan = document.getElementById("interestRing");
+      const tip = document.getElementById("ringTip");
+      if (!stage || !fan) return;
+      const cards = [...fan.querySelectorAll(".ring-card")];
+      const n = cards.length;
+      const step = 360 / n;
+      fan.style.setProperty("--step", step + "deg");
+
+      let rot = 0; // deg
+      let idx = 0;
+      let dragging = false;
+      let startX = 0;
+      let startRot = 0;
+      let axis = null;
+
+      const sizeFan = () => {
+        const w = stage.clientWidth || 320;
+        const h = stage.clientHeight || 420;
+        // 更大、更长的竖图
+        const cardW = Math.min(210, Math.round(w * 0.56));
+        const cardH = Math.round(cardW * 1.55);
+        const radius = Math.round(Math.min(h * 0.5, w * 0.68, 255));
+        fan.style.setProperty("--card-w", cardW + "px");
+        fan.style.setProperty("--card-h", cardH + "px");
+        fan.style.setProperty("--radius", radius + "px");
+      };
+
+      const paintCard = (card) => {
+        const photo = card.dataset.photo;
+        if (photo) {
+          card.style.backgroundImage = `url("${photo}")`;
+        } else {
+          card.style.backgroundImage = "linear-gradient(165deg, #eceae4, #d2cfc7)";
+        }
+      };
+
+      const apply = (animate) => {
+        if (!animate) stage.classList.add("is-drag");
+        else stage.classList.remove("is-drag");
+        fan.style.setProperty("--rot", rot + "deg");
+        idx = ((Math.round(-rot / step) % n) + n) % n;
+        cards.forEach((c, i) => {
+          const dist = Math.min(Math.abs(i - idx), n - Math.abs(i - idx));
+          c.classList.toggle("is-front", dist === 0);
+          c.classList.toggle("is-peek", dist === 1);
+          // 只强调正中 + 紧邻两张；更远的几乎隐去
+          c.style.opacity = dist === 0 ? "1" : dist === 1 ? "1" : dist === 2 ? "0.25" : "0";
+          c.style.visibility = dist <= 2 ? "visible" : "hidden";
+        });
+        const front = cards[idx];
+        if (tip && front) {
+          tip.textContent = `${front.dataset.name} · ${front.dataset.tip || ""}`;
+        }
+      };
+
+      const snap = () => {
+        rot = Math.round(rot / step) * step;
+        apply(true);
+      };
+
+      cards.forEach(paintCard);
+      sizeFan();
+      apply(true);
+      window.addEventListener("resize", () => { sizeFan(); apply(true); });
+
+      stage.addEventListener("pointerdown", e => {
+        if (e.button != null && e.button !== 0) return;
+        stage.setPointerCapture?.(e.pointerId);
+        dragging = true;
+        axis = null;
+        startX = e.clientX;
+        startRot = rot;
+        stage.classList.add("is-drag");
+      });
+      stage.addEventListener("pointermove", e => {
+        if (!dragging) return;
+        const dx = e.clientX - startX;
+        if (axis === null && Math.abs(dx) > 8) axis = "x";
+        if (axis !== "x") return;
+        // 左右拨动整圈扇形
+        rot = startRot + dx * 0.28;
+        apply(false);
+        e.preventDefault();
+      });
+      const endDrag = () => {
+        if (!dragging) return;
+        dragging = false;
+        stage.classList.remove("is-drag");
+        if (axis === "x") snap();
+        axis = null;
+      };
+      stage.addEventListener("pointerup", endDrag);
+      stage.addEventListener("pointercancel", endDrag);
+
+      cards.forEach(card => {
+        card.addEventListener("click", () => {
+          if (axis === "x") return;
+          const i = Number(card.dataset.i);
+          if (i !== idx) {
+            rot = -i * step;
+            snap();
+            return;
+          }
+          const photo = card.dataset.photo;
+          if (!photo || !citySheet) return;
+          document.getElementById("cityName").textContent = card.dataset.name || "兴趣";
+          const photoEl = document.getElementById("cityPhoto");
+          photoEl.textContent = "";
+          photoEl.style.backgroundImage = `url("${photo}")`;
+          photoEl.style.backgroundSize = "cover";
+          photoEl.style.backgroundPosition = "center";
+          document.getElementById("cityBlurb").textContent = card.dataset.tip || "";
+          citySheet.classList.add("is-open");
+          citySheet.setAttribute("aria-hidden", "false");
+        });
+      });
+    })();
+
+    const openCity = id => {
+      const data = PROVINCES[id];
+      if (!data || !citySheet) return;
+      document.querySelectorAll("#chinaMapHost .prov.is-been").forEach(p => {
+        p.classList.toggle("is-on", p.dataset.short === id);
+      });
+      document.getElementById("cityName").textContent = data.name;
+      document.getElementById("cityPhoto").textContent = data.photo;
+      document.getElementById("cityBlurb").textContent = data.blurb;
+      citySheet.classList.add("is-open");
+      citySheet.setAttribute("aria-hidden", "false");
+    };
+    const closeCity = () => {
+      if (!citySheet) return;
+      citySheet.classList.remove("is-open");
+      citySheet.setAttribute("aria-hidden", "true");
+      document.querySelectorAll("#chinaMapHost .prov.is-been").forEach(p => p.classList.remove("is-on"));
+    };
+    document.getElementById("cityClose").addEventListener("click", closeCity);
+    citySheet.addEventListener("click", e => { if (e.target === citySheet) closeCity(); });
+
+    if (meetScroller) {
+      meetScroller.addEventListener("scroll", () => {
+        if (typingLocked) {
+          meetScroller.scrollTop = 0;
+          return;
+        }
+        updateMeetProgress();
+      }, { passive: true });
+    }
+    if (workScroller) {
+      workScroller.addEventListener("scroll", () => {
+        if (workPhase === "typing") {
+          workScroller.scrollTop = 0;
+          return;
+        }
+        if (workPhase === "skills") {
+          const slide = document.getElementById("workSkillSlide");
+          if (slide) workScroller.scrollTop = slide.offsetTop;
+          return;
+        }
+        updateWorkProgress();
+      }, { passive: true });
+    }
+    if (playScroller) {
+      playScroller.addEventListener("scroll", () => {
+        if (playPhase === "typing") {
+          playScroller.scrollTop = 0;
+          return;
+        }
+        if (playPhase === "map") {
+          const slide = document.getElementById("playMapSlide");
+          if (slide) playScroller.scrollTop = slide.offsetTop;
+          return;
+        }
+        updatePlayProgress();
+      }, { passive: true });
+    }
+
+    const openPanel = id => {
+      const el = panels[id];
+      if (!el) return;
+      el.classList.add("is-open");
+      el.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      if (id === "meet") {
+        cloudPlayed = false;
+        const cloud = document.getElementById("wordcloud");
+        if (cloud) cloud.innerHTML = "";
+        meetScroller.scrollTop = 0;
+        updateMeetProgress();
+        setTimeout(playMeetTyping, 420);
+      }
+      if (id === "work") {
+        closeSkillSheet();
+        workScroller.scrollTop = 0;
+        workGuide.classList.add("is-hide");
+        updateWorkProgress();
+        setTimeout(playWorkTyping, 420);
+      }
+      if (id === "play") {
+        playScroller.scrollTop = 0;
+        playGuide.classList.add("is-hide");
+        updatePlayProgress();
+        setTimeout(playPlayIntro, 420);
+      }
+    };
+    const closePanels = () => {
+      if (typeTl) { typeTl.kill(); typeTl = null; }
+      if (playTypeTl) { playTypeTl.kill(); playTypeTl = null; }
+      if (workTypeTl) { workTypeTl.kill(); workTypeTl = null; }
+      typingLocked = false;
+      playTypingLocked = false;
+      workTypingLocked = false;
+      playPhase = "free";
+      workPhase = "free";
+      resetWishMap();
+      closeCity();
+      closeLinkSheet();
+      closeSkillSheet();
+      Object.values(panels).forEach(el => {
+        el.classList.remove("is-open");
+        el.setAttribute("aria-hidden", "true");
+      });
+      document.body.style.overflow = "";
+    };
+
+    const linkSheet = document.getElementById("linkSheet");
+    const openLinkSheet = () => {
+      if (!linkSheet) return;
+      linkSheet.classList.add("is-open");
+      linkSheet.setAttribute("aria-hidden", "false");
+    };
+    const closeLinkSheet = () => {
+      if (!linkSheet) return;
+      linkSheet.classList.remove("is-open");
+      linkSheet.setAttribute("aria-hidden", "true");
+    };
+    document.getElementById("linkCta")?.addEventListener("click", openLinkSheet);
+    document.getElementById("linkClose")?.addEventListener("click", closeLinkSheet);
+    linkSheet?.addEventListener("click", e => { if (e.target === linkSheet) closeLinkSheet(); });
+    document.querySelectorAll("[data-copy]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const text = btn.dataset.copy || "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const main = btn.querySelector(".link-main");
+          if (!main) return;
+          const prev = main.textContent;
+          main.textContent = "✓";
+          setTimeout(() => { main.textContent = prev; }, 900);
+        } catch (_) {}
+      });
+    });
+
+    document.querySelectorAll("[data-open]").forEach(btn => {
+      btn.addEventListener("click", () => openPanel(btn.dataset.open));
+    });
+    document.querySelectorAll("[data-close]").forEach(btn => {
+      btn.addEventListener("click", closePanels);
+    });
+    window.addEventListener("keydown", e => {
+      if (e.key !== "Escape") return;
+      if (linkSheet?.classList.contains("is-open")) closeLinkSheet();
+      else if (citySheet.classList.contains("is-open")) closeCity();
+      else closePanels();
+    });
+
+    if (jumpHome) { finish(); return; }
+    if (!window.gsap) { finish(); return; }
+
+    const els = WORDS.map(([text, , variant = ""]) => {
+      const el = document.createElement("div");
+      el.className = "word " + variant.split(" ").filter(Boolean).map(v => "word--" + v).join(" ");
+      el.textContent = text;
+      stage.appendChild(el);
+      return el;
+    });
+
+    const sloganStage = document.createElement("div");
+    sloganStage.className = "slogan-stage";
+    const slogan = document.getElementById("hero").cloneNode(true);
+    slogan.removeAttribute("id");
+    slogan.setAttribute("aria-hidden", "true");
+    sloganStage.appendChild(slogan);
+    splash.insertBefore(sloganStage, splash.querySelector(".grain"));
+
+    const termsLine = document.createElement("span");
+    termsLine.className = "hero-line hero-line--terms";
+    termsLine.innerHTML = '<span class="prompt">›</span><span class="em">能动性</span><span class="op">+</span><span class="em">养成系</span><span class="op">+</span><span class="em">执行力</span>';
+    slogan.prepend(termsLine);
+    const resultLine = slogan.querySelector(".hero-line--result");
+    const eq = resultLine.querySelector(".op");
+    const result = resultLine.querySelector(".em");
+
+    // Split the splash copy into characters so it can be typed one by one
+    slogan.querySelectorAll(".em").forEach(em => {
+      em.innerHTML = [...em.textContent].map(c => `<span class="ch">${c}</span>`).join("");
+    });
+    // The "？" is typed after "=" and then deleted; it overlays where "无" will land
+    const question = document.createElement("span");
+    question.className = "q";
+    question.textContent = "？";
+    resultLine.appendChild(question);
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Built after fonts load so measurements (caret positions, offsets) use the final glyph metrics
+    const build = () => {
+      const tl = gsap.timeline({ paused: true, onComplete: finish });
+
+      if (reduced) {
+        tl.set(slogan, { autoAlpha: 0 }, 0)
+          .to(nameEl, { autoAlpha: 1, duration: 0.5 }, 0)
+          .addLabel("lift", 1.3)
+          .set(sloganStage, { visibility: "visible" }, "lift")
+          .to(nameEl, { autoAlpha: 0, duration: 0.3 }, "lift")
+          .to(slogan, { autoAlpha: 1, duration: 0.4 }, "lift+=0.3")
+          .addLabel("reveal", "lift+=1")
+          .to(site, { clipPath: "circle(150% at 50% 50%)", duration: 0.6, ease: "power2.inOut" }, "reveal");
+        return tl;
+      }
+
+      let t = 0.1;
+      WORDS.forEach(([, hold], i) => {
+        const el = els[i];
+        const last = i === WORDS.length - 1;
+        const dir = i % 2 ? 1 : -1;
+        const inDur = Math.min(0.09, hold * 0.5);
+        const track = el.classList.contains("word--cjk") ? "0.04em" : "-0.02em";
+        // textIndent mirrors letterSpacing so the trailing tracking doesn't push the word off-center
+        tl.fromTo(el,
+          { autoAlpha: 0, scale: 1.18, x: dir * 14, letterSpacing: "0.35em", textIndent: "0.35em", filter: "blur(10px)" },
+          { autoAlpha: 1, scale: 1, x: 0, letterSpacing: track, textIndent: track,
+            filter: "blur(0px)", duration: inDur, ease: "expo.out" }, t);
+
+        if (!last) {
+          tl.set(el, { autoAlpha: 0 }, t + hold);
+        } else {
+          // Final word decelerates and dissolves into the name
+          tl.to(el, { scale: 0.86, autoAlpha: 0, letterSpacing: "0.4em", textIndent: "0.4em", filter: "blur(14px)",
+            duration: 0.45, ease: "power2.inOut" }, t + hold - 0.05);
+        }
+        t += hold;
+      });
+
+      const nameAt = t - 0.15;
+      tl.fromTo(nameEl,
+          { autoAlpha: 0, scale: 0.9, filter: "blur(12px)", letterSpacing: "0.32em", marginRight: "-0.32em" },
+          { autoAlpha: 1, scale: 1, filter: "blur(0px)", letterSpacing: "0.04em", marginRight: "-0.04em", duration: 0.75, ease: "expo.out" }, nameAt)
+        .addLabel("lift", nameAt + 0.6)
+        // Name exits upward through a wipe
+        .fromTo(nameEl,
+          { clipPath: "inset(0% 0% 0% 0%)" },
+          { clipPath: "inset(0% 0% 100% 0%)", y: "-0.25em", duration: 0.45, ease: "power3.in", immediateRender: false }, "lift")
+        .set(sloganStage, { visibility: "visible" }, "lift");
+
+      buildTerminal(tl);
+
+      tl.to(site, { clipPath: "circle(150% at 50% 50%)", duration: 0.85, ease: "expo.inOut" }, "reveal");
+      return tl;
+    };
+
+    // Terminal typing: the formula is typed, erased, then on the same spot "=？" is typed,
+    // the "？" is deleted, and "无限可能！" replaces it
+    const buildTerminal = tl => {
+      const [termsPrompt, resultPrompt] = slogan.querySelectorAll(".prompt");
+      const endCaret = resultLine.querySelector(".caret");
+      const caret = document.createElement("span");
+      caret.className = "caret caret--free";
+      slogan.appendChild(caret);
+
+      const base = slogan.getBoundingClientRect();
+      const rel = el => {
+        const r = el.getBoundingClientRect();
+        return { l: r.left - base.left, r: r.right - base.left, t: r.top - base.top, h: r.height };
+      };
+      const lineTerms = rel(termsLine), lineResult = rel(resultLine);
+      const fsTerms = parseFloat(getComputedStyle(termsLine).fontSize);
+      const fsResult = parseFloat(getComputedStyle(resultLine).fontSize);
+      const caretAt = (x, line, fs) => ({ x, y: line.t + (line.h - fs * 0.95) / 2, height: fs * 0.95 });
+
+      const typedTerms = [...termsLine.querySelectorAll(".ch, .op")];
+      const termsPos = typedTerms.map(el => rel(el).r);
+      const resultChars = [...result.querySelectorAll(".ch")];
+      const resultPos = resultChars.map(el => rel(el).r);
+      const eqBox = rel(eq);
+      question.style.left = `${rel(result).l - lineResult.l}px`;
+      const questionRight = rel(question).r;
+
+      const at = s => `lift+=${s.toFixed(3)}`;
+      const termsStart = rel(typedTerms[0]).l;
+
+      tl.set([termsPrompt, resultPrompt, ...typedTerms, eq, ...resultChars, question, caret, endCaret], { autoAlpha: 0 }, 0)
+        .set(caret, caretAt(termsStart, lineTerms, fsTerms), at(0.3))
+        .set([termsPrompt, caret], { autoAlpha: 1 }, at(0.3));
+
+      let s = 0.45;
+      typedTerms.forEach((el, i) => {
+        tl.set(el, { autoAlpha: 1 }, at(s)).set(caret, caretAt(termsPos[i], lineTerms, fsTerms), at(s));
+        s += 0.042;
+      });
+
+      // Hold so the formula can be read, then hold-backspace erases the whole line fast
+      s += 0.75;
+      for (let i = typedTerms.length - 1; i >= 0; i--) {
+        const x = i > 0 ? termsPos[i - 1] : termsStart;
+        tl.set(typedTerms[i], { autoAlpha: 0 }, at(s)).set(caret, caretAt(x, lineTerms, fsTerms), at(s));
+        s += 0.022;
+      }
+
+      // Same spot, bigger line: "=" → "？"
+      s += 0.1;
+      tl.set(termsPrompt, { autoAlpha: 0 }, at(s))
+        .set(resultPrompt, { autoAlpha: 1 }, at(s))
+        .set(caret, caretAt(eqBox.l, lineResult, fsResult), at(s));
+
+      s += 0.08;
+      tl.set(eq, { autoAlpha: 1 }, at(s)).set(caret, caretAt(eqBox.r, lineResult, fsResult), at(s));
+      s += 0.1;
+      tl.set(question, { autoAlpha: 1 }, at(s)).set(caret, caretAt(questionRight, lineResult, fsResult), at(s));
+
+      // Thinking: the caret blinks once, then backspace
+      tl.set(caret, { autoAlpha: 0 }, at(s + 0.28))
+        .set(caret, { autoAlpha: 1 }, at(s + 0.56));
+      s += 0.84;
+      tl.set(question, { autoAlpha: 0 }, at(s)).set(caret, caretAt(eqBox.r, lineResult, fsResult), at(s));
+
+      s += 0.12;
+      resultChars.forEach((el, i) => {
+        tl.set(el, { autoAlpha: 1 }, at(s)).set(caret, caretAt(resultPos[i], lineResult, fsResult), at(s));
+        s += 0.065;
+      });
+
+      tl.set(caret, { autoAlpha: 0 }, at(s))
+        .set(endCaret, { autoAlpha: 1 }, at(s))
+        .addLabel("reveal", at(s + 0.15));
+    };
+
+    let tl;
+    const skip = () => {
+      if (!tl) return;
+      if (tl.time() < tl.labels.lift) tl.seek("lift");
+      tl.timeScale(1.6);
+    };
+    splash.addEventListener("click", skip);
+    skipBtn.addEventListener("click", e => { e.stopPropagation(); skip(); });
+    function onIntroKey(e) { if (["Escape", "Enter", " "].includes(e.key)) skip(); }
+    window.addEventListener("keydown", onIntroKey);
+
+    // Wait for fonts (max 1.2s) so the first cuts don't render in a fallback face
+    const fontTimeout = new Promise(r => setTimeout(r, 1200));
+    Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), fontTimeout])
+      .then(() => requestAnimationFrame(() => {
+        tl = build();
+        isNaN(freezeAt) ? tl.play() : tl.pause(freezeAt);
+      }));
+  })();
+  </script>
+</body>
+</html>
