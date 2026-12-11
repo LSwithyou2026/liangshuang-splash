@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark" data-lang="zh">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>你可能想问的几个问题 — 梁爽 · Vera Liang</title>
+  <meta name="description" content="把平时私信里最常被问到的问题集中放在这里。" />
+  <link rel="canonical" href="https://liangshuang.me/faq/" />
+  <link rel="alternate" type="application/rss+xml" title="梁爽 · Vera Liang RSS" href="/rss.xml" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="你可能想问的几个问题 — 梁爽 · Vera Liang" />
+  <meta property="og:description" content="把平时私信里最常被问到的问题集中放在这里。" />
+  <meta property="og:url" content="https://liangshuang.me/faq/" />
+  <meta property="og:image" content="https://liangshuang.me/og-cover.svg" />
+  <meta property="og:site_name" content="梁爽 · Vera Liang" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@LiangShuang2026" />
+  <meta name="twitter:title" content="你可能想问的几个问题 — 梁爽 · Vera Liang" />
+  <meta name="twitter:description" content="把平时私信里最常被问到的问题集中放在这里。" />
+  <meta name="twitter:image" content="https://liangshuang.me/og-cover.svg" />
+
+  <script>
+    (function(){
+      var t = localStorage.getItem("ls-theme");
+      if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+      var p = new URLSearchParams(location.search).get("lang");
+      var l = p || localStorage.getItem("ls-lang");
+      if (l === "en" || l === "zh") document.documentElement.setAttribute("data-lang", l);
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/tokens.css" />
+  <link rel="stylesheet" href="/assets/main.css" />
+  
+</head>
+<body>
+  
+  <!-- Procedural Optical Liquid Glass SVG Filter (bilalgursen/liquid-glass inspired) -->
+  <svg width="0" height="0" style="position:fixed;pointer-events:none;opacity:0;" aria-hidden="true">
+    <defs>
+      <filter id="liquid-glass-filter" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+        <feImage id="lg-displacement-img" result="dispMap" preserveAspectRatio="none" />
+        <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="22" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <header class="nav-wrap" role="banner">
+    <nav class="nav-pill" aria-label="Primary Navigation">
+      <div class="nav-glass-lens" aria-hidden="true"></div>
+      <div class="nav-glass-sheen" aria-hidden="true"></div>
+      <a class="mobile-brand" href="/"><span data-i18n="zh">梁爽</span><span data-i18n="en">Vera Liang</span></a>
+      <div class="nav-links">
+        <span class="nav-droplet" id="nav-droplet" aria-hidden="true"></span>
+        <a class="nav-link" href="/"><span data-i18n="zh">主页</span><span data-i18n="en">Home</span></a><a class="nav-link" href="/build/"><span data-i18n="zh">项目</span><span data-i18n="en">Projects</span></a><a class="nav-link" href="/writing/"><span data-i18n="zh">写作</span><span data-i18n="en">Writing</span></a><a class="nav-link" href="/about/"><span data-i18n="zh">关于</span><span data-i18n="en">About</span></a>
+        <a class="nav-link" href="https://club.liangshuang.me/" target="_blank" rel="noopener">Club ↗</a>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn" type="button" data-lang-toggle aria-label="Switch language">EN</button>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme"></button>
+        <button class="mobile-toggle" id="mobile-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-card">
+      <div class="mobile-nav-list">
+        <a class="mobile-nav-link" href="/"><span data-i18n="zh">主页</span><span data-i18n="en">Home</span><span>→</span></a><a class="mobile-nav-link" href="/build/"><span data-i18n="zh">项目</span><span data-i18n="en">Projects</span><span>→</span></a><a class="mobile-nav-link" href="/writing/"><span data-i18n="zh">写作</span><span data-i18n="en">Writing</span><span>→</span></a><a class="mobile-nav-link" href="/about/"><span data-i18n="zh">关于</span><span data-i18n="en">About</span><span>→</span></a>
+        <a class="mobile-nav-link" href="/with-me/"><span data-i18n="zh">共创与咨询</span><span data-i18n="en">With Me</span><span>→</span></a>
+        <a class="mobile-nav-link" href="https://club.liangshuang.me/" target="_blank" rel="noopener">LSwithyou Club<span>↗</span></a>
+        <a class="mobile-nav-link" href="/resume/"><span data-i18n="zh">极简简历（HR）</span><span data-i18n="en">Resume (PDF)</span><span>→</span></a>
+      </div>
+    </div>
+  </div>
+  <main id="main">
+  <section class="page-hero">
+    <div class="container container--reading">
+      <p class="eyebrow"><span data-i18n="zh">FAQ · 常见问题</span><span data-i18n="en">FAQ</span></p>
+      <h1 class="display-xl"><span data-i18n="zh">你可能想问的几个问题</span><span data-i18n="en">Frequently Asked Questions</span></h1>
+      <p class="lead hero-sub"><span data-i18n="zh">把平时私信里最常被问到的问题集中放在这里。</span><span data-i18n="en">Quick, direct answers to questions people ask me most.</span></p>
+    </div>
+  </section>
+  <section class="section--compact">
+    <div class="container container--reading">
+      <div class="timeline">
+        
+          <div class="timeline-row">
+            <div class="timeline-date">01</div>
+            <div>
+              <h2 class="timeline-title"><span data-i18n="zh">怎么联系你聊 Web3 实习或合作？</span><span data-i18n="en">How to reach out for Web3 internships?</span></h2>
+              <p class="timeline-desc"><span data-i18n="zh">直接发邮件至 helloliangshuang@gmail.com，或点击页面「和我链接」复制微信号 LSwithyou2026 并备注来意。</span><span data-i18n="en">Email helloliangshuang@gmail.com or click Get in Touch for WeChat / X.</span></p>
+            </div>
+          </div>
+          <div class="timeline-row">
+            <div class="timeline-date">02</div>
+            <div>
+              <h2 class="timeline-title"><span data-i18n="zh">这个网站是用什么做的？</span><span data-i18n="en">How is this site built?</span></h2>
+              <p class="timeline-desc"><span data-i18n="zh">零依赖纯静态生成架构，Markdown 驱动内容，原生输出 sitemap、RSS 与 llms.txt。</span><span data-i18n="en">Zero-dependency static site generator driven by Markdown with native sitemap, RSS & llms.txt.</span></p>
+            </div>
+          </div>
+      </div>
+    </div>
+  </section></main>
+  
+  <footer class="finale-section" role="contentinfo">
+    <div class="container">
+      <div class="name-assembly-wrap" id="name-assembly-wrap">
+        <div class="name-assembly" aria-label="LIANG SHUANG">
+          <span class="name-char">L</span><span class="name-char">I</span><span class="name-char">A</span><span class="name-char">N</span><span class="name-char">G</span><span class="name-space" aria-hidden="true"></span><span class="name-char">S</span><span class="name-char">H</span><span class="name-char">U</span><span class="name-char">A</span><span class="name-char">N</span><span class="name-char">G</span>
+        </div>
+      </div>
+
+      <!-- Flat Pure-Black Pipu Two-Tier Footer -->
+      <div class="footer-top-bar">
+        <nav class="footer-pages" aria-label="Footer Secondary Pages">
+          <a href="/now/"><span data-i18n="zh">现在</span><span data-i18n="en">Now</span></a>
+          <a href="/milestones/"><span data-i18n="zh">里程碑</span><span data-i18n="en">Milestones</span></a>
+          <a href="/uses/"><span data-i18n="zh">好物</span><span data-i18n="en">Uses</span></a>
+          <a href="/friends/"><span data-i18n="zh">好友</span><span data-i18n="en">Friends</span></a>
+          <a href="/faq/">FAQ</a>
+          <a href="/resume/"><span data-i18n="zh">简历</span><span data-i18n="en">Resume</span></a>
+        </nav>
+
+        <div class="footer-socials" aria-label="Social Icons">
+          <a class="footer-social-btn" href="https://x.com/LiangShuang2026" target="_blank" rel="noopener" aria-label="X Twitter">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <button class="footer-social-btn" type="button" data-copy="LSwithyou2026" data-toast-zh="已复制微信号 LSwithyou2026" data-toast-en="Copied WeChat: LSwithyou2026" aria-label="WeChat">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </button>
+          <a class="footer-social-btn" href="mailto:helloliangshuang@gmail.com" aria-label="Email">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          </a>
+          <a class="footer-social-btn" href="https://club.liangshuang.me/" target="_blank" rel="noopener" aria-label="LSwithyou Club">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-meta-bar">
+        <div>
+          <a class="footer-dev-chip" href="/milestones/"><span data-i18n="zh">开发日志</span><span data-i18n="en">Changelog</span></a>
+          <p class="footer-credit"><span data-i18n="zh">网站版本：3.1 — 持续打磨与迭代中...</span><span data-i18n="en">Version 3.1 — Continuously crafted in public...</span></p>
+          <p class="footer-credit"><span data-i18n="zh">本站由 梁爽 (Vera Liang) 设计与构建 · 纯静态架构 + SEO/GEO 原生支持</span><span data-i18n="en">Designed & built by Vera Liang · Pure Static + Native SEO/GEO</span></p>
+          <div class="footer-pipe-links">
+            <a href="/rss.xml">RSS</a>
+            <span class="footer-pipe-sep">|</span>
+            <a href="/sitemap.xml"><span data-i18n="zh">站点地图</span><span data-i18n="en">Sitemap</span></a>
+            <span class="footer-pipe-sep">|</span>
+            <a href="/llms.txt">llms.txt</a>
+            <span class="footer-pipe-sep">|</span>
+            <a href="https://club.liangshuang.me/" target="_blank" rel="noopener">Club ↗</a>
+            <span class="footer-pipe-sep">|</span>
+            <a href="https://lab.liangshuang.me/" target="_blank" rel="noopener">Lab ↗</a>
+          </div>
+        </div>
+
+        <button class="footer-lang-btn" type="button" data-lang-toggle data-lang-full aria-label="Toggle language">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span>简体中文</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+  </button>
+
+  <div class="modal-backdrop" id="contact-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 class="modal-title" id="contact-modal-title"><span data-i18n="zh">和我链接</span><span data-i18n="en">Connect with Me</span></h3>
+        <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+      </div>
+      <p class="muted" style="margin:0;font-size:14.5px;line-height:1.65;">
+        <span data-i18n="zh" id="modal-context-zh">微信添加请备注来意（Web3 实习 / 合作 / 社群 / Coffee Chat），看到会尽快回复。</span>
+        <span data-i18n="en" id="modal-context-en">Include brief context (Web3 internship, collab, or coffee chat).</span>
+      </p>
+      <div class="contact-rows">
+        <button class="contact-row" type="button" data-copy="LSwithyou2026" data-toast-zh="已复制微信号 LSwithyou2026（记得备注来意）" data-toast-en="Copied WeChat ID: LSwithyou2026">
+          <div>
+            <div class="contact-row-label"><span data-i18n="zh">微信（推荐，备注来意）</span><span data-i18n="en">WeChat (Add with note)</span></div>
+            <div class="contact-row-val">LSwithyou2026</div>
+          </div>
+          <span class="contact-row-action"><span data-i18n="zh">一键复制</span><span data-i18n="en">Copy</span></span>
+        </button>
+        <button class="contact-row" type="button" data-copy="helloliangshuang@gmail.com" data-toast-zh="已复制邮箱 helloliangshuang@gmail.com" data-toast-en="Copied email: helloliangshuang@gmail.com">
+          <div>
+            <div class="contact-row-label"><span data-i18n="zh">邮件（Web3 实习 / 海外合作）</span><span data-i18n="en">Email (Internships / Collab)</span></div>
+            <div class="contact-row-val">helloliangshuang@gmail.com</div>
+          </div>
+          <span class="contact-row-action"><span data-i18n="zh">一键复制</span><span data-i18n="en">Copy</span></span>
+        </button>
+        <a class="contact-row" href="https://x.com/LiangShuang2026" target="_blank" rel="noopener">
+          <div>
+            <div class="contact-row-label">X (Twitter)</div>
+            <div class="contact-row-val">@LiangShuang2026</div>
+          </div>
+          <span class="contact-row-action"><span data-i18n="zh">前往主页 ↗</span><span data-i18n="en">Open ↗</span></span>
+        </a>
+        <a class="contact-row" href="https://club.liangshuang.me/" target="_blank" rel="noopener">
+          <div>
+            <div class="contact-row-label"><span data-i18n="zh">LSwithyou 进阶群姐妹站</span><span data-i18n="en">LSwithyou Club Sister Site</span></div>
+            <div class="contact-row-val">club.liangshuang.me</div>
+          </div>
+          <span class="contact-row-action"><span data-i18n="zh">去逛逛 ↗</span><span data-i18n="en">Visit ↗</span></span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="egg-backdrop" id="egg-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="egg-title">
+    <div class="egg-card" id="egg-card">
+      <div class="egg-fx-layer" id="egg-fx"></div>
+      <div class="egg-flash" id="egg-flash"></div>
+      <button class="egg-close" type="button" data-close-egg aria-label="Close">×</button>
+      <div class="egg-visual" id="egg-visual"></div>
+      <div class="egg-tag" id="egg-tag"></div>
+      <h3 class="egg-title" id="egg-title"></h3>
+      <p class="egg-story" id="egg-story"></p>
+      <div class="btn-row" style="justify-content:center;" id="egg-actions"></div>
+      <div class="egg-result" id="egg-result"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>

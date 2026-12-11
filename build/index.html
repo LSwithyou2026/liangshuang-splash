@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark" data-lang="zh">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>欢迎来到我的小工坊 — 梁爽 · Vera Liang</title>
+  <meta name="description" content="算命先生说了，我这个八字天生爱折腾——梁爽的 32 项 AI、Web3、原生 App 与创意网页作品工坊。" />
+  <link rel="canonical" href="https://liangshuang.me/build/" />
+  <link rel="alternate" type="application/rss+xml" title="梁爽 · Vera Liang RSS" href="/rss.xml" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="欢迎来到我的小工坊 — 梁爽 · Vera Liang" />
+  <meta property="og:description" content="算命先生说了，我这个八字天生爱折腾——梁爽的 32 项 AI、Web3、原生 App 与创意网页作品工坊。" />
+  <meta property="og:url" content="https://liangshuang.me/build/" />
+  <meta property="og:image" content="https://liangshuang.me/og-cover.svg" />
+  <meta property="og:site_name" content="梁爽 · Vera Liang" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@LiangShuang2026" />
+  <meta name="twitter:title" content="欢迎来到我的小工坊 — 梁爽 · Vera Liang" />
+  <meta name="twitter:description" content="算命先生说了，我这个八字天生爱折腾——梁爽的 32 项 AI、Web3、原生 App 与创意网页作品工坊。" />
+  <meta name="twitter:image" content="https://liangshuang.me/og-cover.svg" />
+
+  <script>
+    (function(){
+      var t = localStorage.getItem("ls-theme");
+      if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+      var p = new URLSearchParams(location.search).get("lang");
+      var l = p || localStorage.getItem("ls-lang");
+      if (l === "en" || l === "zh") document.documentElement.setAttribute("data-lang", l);
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/tokens.css" />
+  <link rel="stylesheet" href="/assets/main.css" />
+  
+</head>
+<body>
+  
+  <!-- Procedural Optical Liquid Glass SVG Filter (bilalgursen/liquid-glass inspired) -->
+  <svg width="0" height="0" style="position:fixed;pointer-events:none;opacity:0;" aria-hidden="true">
+    <defs>
+      <filter id="liquid-glass-filter" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+        <feImage id="lg-displacement-img" result="dispMap" preserveAspectRatio="none" />
+        <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="22" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <header class="nav-wrap" role="banner">
+    <nav class="nav-pill" aria-label="Primary Navigation">
+      <div class="nav-glass-lens" aria-hidden="true"></div>
+      <div class="nav-glass-sheen" aria-hidden="true"></div>
+      <a class="mobile-brand" href="/"><span data-i18n="zh">梁爽</span><span data-i18n="en">Vera Liang</span></a>
+      <div class="nav-links">
+        <span class="nav-droplet" id="nav-droplet" aria-hidden="true"></span>
+        <a class="nav-link" href="/"><span data-i18n="zh">主页</span><span data-i18n="en">Home</span></a><a class="nav-link is-active" href="/build/"><span data-i18n="zh">项目</span><span data-i18n="en">Projects</span></a><a class="nav-link" href="/writing/"><span data-i18n="zh">写作</span><span data-i18n="en">Writing</span></a><a class="nav-link" href="/about/"><span data-i18n="zh">关于</span><span data-i18n="en">About</span></a>
+        <a class="nav-link" href="https://club.liangshuang.me/" target="_blank" rel="noopener">Club ↗</a>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn" type="button" data-lang-toggle aria-label="Switch language">EN</button>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme"></button>
+        <button class="mobile-toggle" id="mobile-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-card">
+      <div class="mobile-nav-list">
+        <a class="mobile-nav-link" href="/"><span data-i18n="zh">主页</span><span data-i18n="en">Home</span><span>→</span></a><a class="mobile-nav-link is-active" href="/build/"><span data-i18n="zh">项目</span><span data-i18n="en">Projects</span><span>→</span></a><a class="mobile-nav-link" href="/writing/"><span data-i18n="zh">写作</span><span data-i18n="en">Writing</span><span>→</span></a><a class="mobile-nav-link" href="/about/"><span data-i18n="zh">关于</span><span data-i18n="en">About</span><span>→</span></a>
+        <a class="mobile-nav-link" href="/with-me/"><span data-i18n="zh">共创与咨询</span><span data-i18n="en">With Me</span><span>→</span></a>
+        <a class="mobile-nav-link" href="https://club.liangshuang.me/" target="_blank" rel="noopener">LSwithyou Club<span>↗</span></a>
+        <a class="mobile-nav-link" href="/resume/"><span data-i18n="zh">极简简历（HR）</span><span data-i18n="en">Resume (PDF)</span><span>→</span></a>
+      </div>
+    </div>
+  </div>
+  <main id="main">
+  <section class="page-hero--centered">
+    <div class="container">
+      <h1 class="hero-greeting">
+        <span class="hero-hammer" aria-hidden="true">🔨</span><span data-i18n="zh">欢迎来到我的小工坊！</span><span data-i18n="en">Welcome to My Workshop!</span>
+      </h1>
+      <p class="lead">
+        <span data-i18n="zh">算命先生说了，我这个八字天生爱折腾。</span><span data-i18n="en">A fortune teller once said I was born to tinker and build.</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="section--compact" style="padding-top:8px;padding-bottom:96px;">
+    <div class="container container--wide">
+      
+    <div class="cf-stage">
+      <div class="cf-viewport">
+        
+          <div class="cf-card" data-cf-card data-p-zh="曼彻斯特餐厅官网" data-p-en="Viet Guy UK Website" data-p-tag="Web · UK Local" data-p-art="art-viet" data-p-desc-zh="先做真实口碑与转化诊断、7 图去重取证，再交付 312px 手机实测通过的海外本地餐厅响应式官网。" data-p-desc-en="Conversion audit &amp; responsive website crafted for a Vietnamese restaurant in Manchester, UK.">
+            <div class="cf-art art-viet">
+              <span class="cf-art-tag">Web · UK Local</span>
+              <div class="cf-art-title"><span data-i18n="zh">曼彻斯特餐厅官网</span><span data-i18n="en">Viet Guy UK Website</span></div>
+            </div>
+            <div class="cf-caption">
+              <span class="cf-caption-name"><span data-i18n="zh">曼彻斯特餐厅官网</span><span data-i18n="en">Viet Guy UK Website</span></span>
+              <span class="cf-caption-hint"><span data-i18n="zh">点击查看详情</span><span data-i18n="en">Click to inspect</span> →</span>
+            </div>
+          </div>
+          <div class="cf-card" data-cf-card data-p-zh="赛博 3D 圣诞树" data-p-en="Cyber Christmas Tree" data-p-tag="3D · Creative Web" data-p-art="art-tree" data-p-desc-zh="3D 粒子引擎 + 手势控制 + 八音盒音效 + 独立分享播放器与海报生成器，用来实测短视频评论区自然流量。" data-p-desc-en="Interactive 3D particle Christmas tree with gesture controls, music box audio, and shareable poster generator.">
+            <div class="cf-art art-tree">
+              <span class="cf-art-tag">3D · Creative Web</span>
+              <div class="cf-art-title"><span data-i18n="zh">赛博 3D 圣诞树</span><span data-i18n="en">Cyber Christmas Tree</span></div>
+            </div>
+            <div class="cf-caption">
+              <span class="cf-caption-name"><span data-i18n="zh">赛博 3D 圣诞树</span><span data-i18n="en">Cyber Christmas Tree</span></span>
+              <span class="cf-caption-hint"><span data-i18n="zh">点击查看详情</span><span data-i18n="en">Click to inspect</span> →</span>
+            </div>
+          </div>
+          <div class="cf-card" data-cf-card data-p-zh="Project Desk" data-p-en="Project Desk App" data-p-tag="SwiftUI · macOS &amp; iPad" data-p-art="art-desk" data-p-desc-zh="零第三方依赖 Swift 6 原生双端 App，直连 iCloud Obsidian 与语音转写，已在 iPad Air M4 真机无线安装。" data-p-desc-en="Zero-dependency native Swift 6 app for macOS &amp; iPadOS synced directly with iCloud Obsidian.">
+            <div class="cf-art art-desk">
+              <span class="cf-art-tag">SwiftUI · macOS &amp; iPad</span>
+              <div class="cf-art-title"><span data-i18n="zh">Project Desk</span><span data-i18n="en">Project Desk App</span></div>
+            </div>
+            <div class="cf-caption">
+              <span class="cf-caption-name"><span data-i18n="zh">Project Desk</span><span data-i18n="en">Project Desk App</span></span>
+              <span class="cf-caption-hint"><span data-i18n="zh">点击查看详情</span><span data-i18n="en">Click to inspect</span> →</span>
+            </div>
+          </div>
+          <div class="cf-card" data-cf-card data-p-zh="比熊桌宠" data-p-en="Bichon Desktop Pet" data-p-tag="macOS · Swift 6" data-p-art="art-pet" data-p-desc-zh="独立签名的悬浮桌面比熊：边缘躲藏、投喂粒子，还能监听本地信号在 AI 任务跑完时弹出来庆祝提醒。" data-p-desc-en="Signed macOS floating Bichon desktop pet that celebrates when local AI tasks finish.">
+            <div class="cf-art art-pet">
+              <span class="cf-art-tag">macOS · Swift 6</span>
+              <div class="cf-art-title"><span data-i18n="zh">比熊桌宠</span><span data-i18n="en">Bichon Desktop Pet</span></div>
+            </div>
+            <div class="cf-caption">
+              <span class="cf-caption-name"><span data-i18n="zh">比熊桌宠</span><span data-i18n="en">Bichon Desktop Pet</span></span>
+              <span class="cf-caption-hint"><span data-i18n="zh">点击查看详情</span><span data-i18n="en">Click to inspect</span> →</span>
+            </div>
+          </div>
+          <div class="cf-card" data-cf-card data-p-zh="ShuangOS" data-p-en="ShuangOS Context OS" data-p-tag="Context OS · 32.5M" data-p-art="art-shuangos" data-p-desc-zh="把跨 7 个 AI 工具与本地笔记的 2,894 份文档（3,259 万字）建成模型解耦的 SQLite FTS5 个人大脑。" data-p-desc-en="Model-agnostic personal knowledge OS indexing 2,894 docs (~32.59M chars) with SQLite FTS5.">
+            <div class="cf-art art-shuangos">
+              <span class="cf-art-tag">Context OS · 32.5M</span>
+              <div class="cf-art-title"><span data-i18n="zh">ShuangOS</span><span data-i18n="en">ShuangOS Context OS</span></div>
+            </div>
+            <div class="cf-caption">
+              <span class="cf-caption-name"><span data-i18n="zh">ShuangOS</span><span data-i18n="en">ShuangOS Context OS</span></span>
+              <span class="cf-caption-hint"><span data-i18n="zh">点击查看详情</span><span data-i18n="en">Click to inspect</span> →</span>
+            </div>
+          </div>
+          <div class="cf-card" data-cf-card data-p-zh="Symvera 出海包" data-p-en="Symvera Global Kit" data-p-tag="Global · Indie" data-p-art="art-symvera" data-p-desc-zh="面向海外英语女性的睡眠与减压数字产品首发包：英文落地页 + 指南 PDF + 5 套模板 + 5 页 Ins 轮播。" data-p-desc-en="Complete indie launch kit for English-speaking women: landing page, PDF guide, 5 templates &amp; IG carousel.">
+            <div class="cf-art art-symvera">
+              <span class="cf-art-tag">Global · Indie</span>
+              <div class="cf-art-title"><span data-i18n="zh">Symvera 出海包</span><span data-i18n="en">Symvera Global Kit</span></div>
+            </div>
+            <div class="cf-caption">
+              <span class="cf-caption-name"><span data-i18n="zh">Symvera 出海包</span><span data-i18n="en">Symvera Global Kit</span></span>
+              <span class="cf-caption-hint"><span data-i18n="zh">点击查看详情</span><span data-i18n="en">Click to inspect</span> →</span>
+            </div>
+          </div>
+          <div class="cf-card" data-cf-card data-p-zh="KOSX 小程序" data-p-en="KOSX Mini-Program" data-p-tag="Full-Stack · WeApp" data-p-art="art-kosx" data-p-desc-zh="Taro + Go + 管理后台，跑通微信隐私合规整改与 10 张核心表的官网-邀请码-小程序联动架构。" data-p-desc-en="Taro + Go community mini-program with compliance fixes and invite-code web linkage.">
+            <div class="cf-art art-kosx">
+              <span class="cf-art-tag">Full-Stack · WeApp</span>
+              <div class="cf-art-title"><span data-i18n="zh">KOSX 小程序</span><span data-i18n="en">KOSX Mini-Program</span></div>
+            </div>
+            <div class="cf-caption">
+              <span class="cf-caption-name"><span data-i18n="zh">KOSX 小程序</span><span data-i18n="en">KOSX Mini-Program</span></span>
+              <span class="cf-caption-hint"><span data-i18n="zh">点击查看详情</span><span data-i18n="en">Click to inspect</span> →</span>
+            </div>
+          </div>
+          <div class="cf-card" data-cf-card data-p-zh="黑金船员证" data-p-en="LSwithyou Crew Pass" data-p-tag="Micro-Tool · Club" data-p-art="art-crew" data-p-desc-zh="为 LSwithyou 创始成员定制的竖版编号黑金证件生成器（在线 + 离线双版），已用于真实社群批量发证。" data-p-desc-en="Custom numbered black-gold digital membership pass generator built for LSwithyou founding members.">
+            <div class="cf-art art-crew">
+              <span class="cf-art-tag">Micro-Tool · Club</span>
+              <div class="cf-art-title"><span data-i18n="zh">黑金船员证</span><span data-i18n="en">LSwithyou Crew Pass</span></div>
+            </div>
+            <div class="cf-caption">
+              <span class="cf-caption-name"><span data-i18n="zh">黑金船员证</span><span data-i18n="en">LSwithyou Crew Pass</span></span>
+              <span class="cf-caption-hint"><span data-i18n="zh">点击查看详情</span><span data-i18n="en">Click to inspect</span> →</span>
+            </div>
+          </div>
+      </div>
+      <div class="cf-controls">
+        <button class="cf-arrow" id="cf-prev" type="button" aria-label="Previous">←</button>
+        <div class="cf-dots">
+          <button class="cf-dot" type="button" data-cf-dot aria-label="Slide 1"></button><button class="cf-dot is-active" type="button" data-cf-dot aria-label="Slide 2"></button><button class="cf-dot" type="button" data-cf-dot aria-label="Slide 3"></button><button class="cf-dot" type="button" data-cf-dot aria-label="Slide 4"></button><button class="cf-dot" type="button" data-cf-dot aria-label="Slide 5"></button><button class="cf-dot" type="button" data-cf-dot aria-label="Slide 6"></button><button class="cf-dot" type="button" data-cf-dot aria-label="Slide 7"></button><button class="cf-dot" type="button" data-cf-dot aria-label="Slide 8"></button>
+        </div>
+        <button class="cf-arrow" id="cf-next" type="button" aria-label="Next">→</button>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <section class="section" id="archive" style="padding-top:24px;padding-bottom:120px;">
+    <div class="container">
+      <div class="section-head" style="margin-bottom:48px;">
+        <div class="section-head-copy">
+          <h2 class="display-lg"><span data-i18n="zh">全部 32 项已核验清单</span><span data-i18n="en">All 32 Verified Builds</span></h2>
+          <p class="works-subtitle"><span data-i18n="zh">涵盖上线作品、真机原型与自研 Skills，全部从 ShuangOS 真实产出核验沉淀。</span><span data-i18n="en">Live builds, native prototypes, and custom Skills verified directly from ShuangOS.</span></p>
+        </div>
+      </div>
+      
+      <div class="archive-group-clean" style="margin-bottom:56px;">
+        <div class="archive-group-head" style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px;">
+          <h3 class="display-md"><span data-i18n="zh">商业网站、出海落地页与交互网页</span><span data-i18n="en">Commercial Sites, Global Launches & Interactive Web</span></h3>
+          <span class="eyebrow num" style="margin:0;">10 <span data-i18n="zh">项</span><span data-i18n="en">builds</span></span>
+        </div>
+        <div class="editorial-list">
+          
+            <div class="editorial-item editorial-item--static">
+              <span class="editorial-idx">1.1</span>
+              <div>
+                <div class="editorial-title"><span data-i18n="zh">英国曼彻斯特越南餐厅定制官网（Viet Guy）</span><span data-i18n="en">Viet Guy Manchester Restaurant Site</span></div>
+                <p class="editorial-excerpt"><span data-i18n="zh">先做口碑与转化诊断、7 图去重取证，再完成 312px 手机实测通过的响应式单页官网</span><span data-i18n="en">Evidence-backed responsive concept site with verified photos, reviews & ordering paths</span></p>
+              </div>
+              <div class="editorial-meta">
+                <span class="nowrap">Web · UK Local</span>
+              </div>
+            </div>
+            <div class="editorial-item editorial-item--static">
+              <span class="editorial-idx">1.2</span>
+              <div>
+                <div class="editorial-title"><span data-i18n="zh">个人官网姐妹站体系（liangshuang.me + Club + Splash）</span><span data-i18n="en">Sister-Site Ecosystem (Main + Club + Splash)</span></div>
+                <p class="editorial-excerpt"><span data-i18n="zh">纯无彩色苹果液态玻璃主站、中英双语 SEO/GEO、成员交付站与零依赖动态开屏组件</span><span data-i18n="en">Apple monochrome Liquid Glass sites, bilingual SEO/GEO & zero-dep kinetic splash</span></p>
+              </div>
+              <div class="editorial-meta">
+                <span class="nowrap">Web · Design System</span>
+              </div>
+            </div>
+            <div class="editorial-item editorial-item--static">
+              <span class="editorial-idx">1.3</span>
+              <div>
+                <div class="editorial-title"><span data-i18n="zh">Symvera / Pause & Reset 出海数字产品首发包</span><span data-i18n="en">Symvera / Pause & Reset ($9 Global Kit)</span></div>
+                <p class="editorial-excerpt"><span data-i18n="zh">面向海外英语女性的睡眠压力产品：英文落地页 + 指南 PDF + 5 套模板 + 5 页 Ins 轮播</span><span data-i18n="en">English landing page, guide PDF, 5 Obsidian templates & editorial IG carousel</span></p>
+              </div>
+              <div class="editorial-meta">
+                <span class="nowrap">Global · Indie</span>
+              </div>
+            </div>
+            <div class="editorial-item editorial-item--static">
+              <span class="editorial-idx">1.4</span>
+              <div>
+                <div class="editorial-title"><span data-i18n="zh">赛博交互圣诞树工坊（cyber-christmas-tree）</span><span data-i18n="en">Cyber Interactive Christmas Tree Studio</span></div>
+                <p class="editorial-excerpt"><span data-i18n="zh">3D 粒子引擎 + 手势控制 + 八音盒音效 + 独立分享播放器与海报生成器</span><span data-i18n="en">3D particles, hand gesture controller, music box & standalone poster studio</span></p>
+              </div>
+              <div class="editorial-meta">
+                <span class="nowrap">3D · Creative Web</span>
+              </div>
+            </div>
+            <div class="editorial-item editorial-item--static">
+              <span class="editorial-idx">1.5</span>
+              <div>
+                <div class="editorial-title"><span data-i18n="zh">Obsidian 零基础 6 关互动课 & 高考「志愿决策导师」</span><span data-i18n="en">Obsidian 6-Level Course & Gaokao Advisor Web</span></div>
+                <p class="editorial-excerpt"><span data-i18n="zh">Vinext 实操闯关教学站（含自动化测试）与 73KB 零依赖单文件志愿筛选工具</span><span data-i18n="en">Interactive 6-stage learning web app & standalone Gaokao decision tool</span></p>
+              </div>
+              <div class="editorial-meta">
+                <span class="nowrap">EdTech · Tool</span>
+              </div>
+            </div>
+        </div>
+      </div>
+      <div class="archive-group-clean" style="margin-bottom:56px;">
+        <div class="archive-group-head" style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px;">
+          <h3 class="display-md"><span data-i18n="zh">原生 App、小程序与全栈软件</span><span data-i18n="en">Native Apps, Mini-Programs & Local Software</span></h3>
+          <span class="eyebrow num" style="margin:0;">8 <span data-i18n="zh">项</span><span data-i18n="en">builds</span></span>
+        </div>
+        <div class="editorial-list">
+          
+            <div class="editorial-item editorial-item--static">
+              <span class="editorial-idx">2.1</span>
+              <div>
+                <div class="editorial-title"><span data-i18n="zh">Project Desk — 原生 SwiftUI macOS + iPadOS 双端 App</span><span data-i18n="en">Project Desk — Native SwiftUI macOS & iPadOS App</span></div>
+                <p class="editorial-excerpt"><span data-i18n="zh">零第三方依赖 Swift 6 原生开发，直连 iCloud Obsidian 与语音转写，已在 iPad Air M4 真机无线安装</span><span data-i18n="en">Zero-dependency Swift 6 app syncing iCloud Obsidian Vault, installed live on iPad Air M4</span></p>
+              </div>
+              <div class="editorial-meta">
+                <span class="nowrap">SwiftUI · Native</span>
+              </div>
+            </div>
+            <div class="editorial-item editorial-item--static">
+              <span class="editorial-idx">2.2</span>
+              <div>
+                <div class="editorial-title"><span data-i18n="zh">KOSX.AI 社群微信小程序 + 后台 + 联动架构交付包</span><span data-i18n="en">KOSX.AI WeChat Mini-Program & Architecture Pack</span></div>
+                <p class="editorial-excerpt"><span data-i18n="zh">Taro + Go + Web Admin，完成微信隐私合规整改与 10 张核心表官网-邀请码-小程序联动架构</span><span data-i18n="en">Taro + Go + Admin stack with WeChat privacy compliance & 10-table integration spec</span></p>
+              </div>
+              <div class="editorial-meta">
+                <span class="nowrap">Full-Stack · WeApp</span>
+              </div>
+            </div>
+            <div class="editorial-item editorial-item--static">
+              <span class="editorial-idx">2.3</span>
+              <div>
+                <div class="editorial-title"><span data-i18n="zh">AI 银行 Agent 黑客松（前端转账闭环与安全评测）</span><span data-i18n="en">AI Banking Agent Hackathon (Frontend & Evals)</span></div>
+                <p class="editorial-excerpt"><span data-i18n="zh">团队 Git/PR 协作（Draft PR #142，30/30 前端单测通过），沉淀系统框架与 Prompt Injection 红队评测集</span><span data-i18n="en">Team PR #142 (30/30 tests passed), system spec & prompt-injection security evals</span></p>
+              </div>
+              <div class="editorial-meta">
+                <span class="nowrap">Agent · Team PR</span>
+              </div>
+            </div>
+            <div class="editorial-item editorial-item--static">
+              <span class="editorial-idx">2.4</span>
+              <div>
+                <div class="editorial-title"><span data-i18n="zh">比熊桌宠（BichonDesktopPet.app）</span><span data-i18n="en">Bichon Desktop Pet (macOS AppKit)</span></div>
+                <p class="editorial-excerpt"><span data-i18n="zh">Swift 6 独立签名悬浮桌面宠：边缘躲藏、投喂粒子，监听本地信号在 AI 任务完成时弹庆祝提醒</span><span data-i18n="en">Signed macOS floating pet that celebrates when Codex/ChatGPT tasks finish</span></p>
+              </div>
+              <div class="editorial-meta">
+                <span class="nowrap">macOS · Swift</span>
+              </div>
+            </div>
+            <div class="editorial-item editorial-item--static">
+              <span class="editorial-idx">2.5</span>
+              <div>
+                <div class="editorial-title"><span data-i18n="zh">Mac 本地自媒体创作工作台（creator-studio）& 早期原型</span><span data-i18n="en">Local Creator Studio & Early Prototypes</span></div>
+                <p class="editorial-excerpt"><span data-i18n="zh">Node.js 本地工作台直连 Codex CLI 真实模型与社媒快照；另有 Life-OS、Echo Inbox、移动 PWA 等原型</span><span data-i18n="en">Local Node.js AI studio + Codex CLI bridge; plus Life-OS, Echo Inbox & mobile PWA</span></p>
+              </div>
+              <div class="editorial-meta">
+                <span class="nowrap">Local AI · Prototypes</span>
+              </div>
+            </div>
+        </div>
+      </div>
+      <div class="archive-group-clean" style="margin-bottom:56px;">
+        <div class="archive-group-head" style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px;">
+          <h3 class="display-md"><span data-i18n="zh">自研 AI Skills、自动化引擎与个人 OS</span><span data-i18n="en">Custom AI Skills, Automation Engines & Personal OS</span></h3>
+          <span class="eyebrow num" style="margin:0;">7 <span data-i18n="zh">项</span><span data-i18n="en">builds</span></span>
+        </div>
+        <div class="editorial-list">
+          
+            <div class="editorial-item editorial-item--static">
+              <span class="editorial-idx">3.1</span>
+              <div>
+                <div class="editorial-title"><span data-i18n="zh">ShuangOS — 模型解耦个人数字资产底座</span><span data-i18n="en">ShuangOS — Model-Agnostic Personal Context OS</span></div>
+                <p class="editorial-excerpt"><span data-i18n="zh">7 个 Python ETL/检索脚本，将 2,894 份跨平台文档（3,259 万字）建成 SQLite FTS5 秒级全文库</span><span data-i18n="en">7 Python ETL scripts indexing 2,894 docs (32.59M chars) into SQLite FTS5</span></p>
+              </div>
+              <div class="editorial-meta">
+                <span class="nowrap">Context OS · Python</span>
+              </div>
+            </div>
+            <div class="editorial-item editorial-item--static">
+              <span class="editorial-idx">3.2</span>
+              <div>
+                <div class="editorial-title"><span data-i18n="zh">KOSX Poster Skills（团队可一键安装的 GitHub Skills）</span><span data-i18n="en">KOSX Poster Skills (Team GitHub Package)</span></div>
+                <p class="editorial-excerpt"><span data-i18n="zh">封装官宣海报与招募海报两大 Codex Skill，内置视觉规范、X 头像真伪核验与品牌资产包</span><span data-i18n="en">Two installable Codex Skills with brand visual specs & X portrait verification</span></p>
+              </div>
+              <div class="editorial-meta">
+                <span class="nowrap">Codex Skill · Team</span>
+              </div>
+            </div>
+            <div class="editorial-item editorial-item--static">
+              <span class="editorial-idx">3.3</span>
+              <div>
+                <div class="editorial-title"><span data-i18n="zh">Restaurant Outreach OS v1（海外餐厅获客 Skill）</span><span data-i18n="en">Restaurant Outreach OS v1 (BD Skill)</span></div>
+                <p class="editorial-excerpt"><span data-i18n="zh">带人工确认闸门的海外本地商家 BD Skill + 客户评分工作簿，跑通选店→取证→预览站闭环</span><span data-i18n="en">Human-gated local business outreach Skill + lead scoring workbook</span></p>
+              </div>
+              <div class="editorial-meta">
+                <span class="nowrap">Codex Skill · BD</span>
+              </div>
+            </div>
+            <div class="editorial-item editorial-item--static">
+              <span class="editorial-idx">3.4</span>
+              <div>
+                <div class="editorial-title"><span data-i18n="zh">LSwithyou 海图室自动化发布与隐私闸门引擎</span><span data-i18n="en">Map Room Auto-Publish & Privacy Gate Engine</span></div>
+                <p class="editorial-excerpt"><span data-i18n="zh">Bash 流水线实现剪贴板采集、>72% 相似度去重、手机号/微信号自动拦截与 Git 分叉保护</span><span data-i18n="en">Bash pipeline with >72% dedup, PII blocker & safe GitHub Pages publishing</span></p>
+              </div>
+              <div class="editorial-meta">
+                <span class="nowrap">DevOps · Safety</span>
+              </div>
+            </div>
+            <div class="editorial-item editorial-item--static">
+              <span class="editorial-idx">3.5</span>
+              <div>
+                <div class="editorial-title"><span data-i18n="zh">Grok Bot 多 Agent 运营矩阵 & THE Group B2B 线索流</span><span data-i18n="en">Multi-Agent Matrix & B2B Prospecting Workflow</span></div>
+                <p class="editorial-excerpt"><span data-i18n="zh">10+ 角色分工 Agent + 9 条自动化 Routine + 微信 Webhook；外企第 5 天搭出海外高管线索采集流</span><span data-i18n="en">10+ specialized bots with WeChat webhook & Day-5 enterprise B2B prospecting SOP</span></p>
+              </div>
+              <div class="editorial-meta">
+                <span class="nowrap">Multi-Agent · Ops</span>
+              </div>
+            </div>
+        </div>
+      </div>
+      <div class="archive-group-clean" style="margin-bottom:56px;">
+        <div class="archive-group-head" style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px;">
+          <h3 class="display-md"><span data-i18n="zh">微工具、品牌视觉工程与内容操盘</span><span data-i18n="en">Micro-Tools, Brand Visual Ops & Content Growth</span></h3>
+          <span class="eyebrow num" style="margin:0;">7 <span data-i18n="zh">项</span><span data-i18n="en">builds</span></span>
+        </div>
+        <div class="editorial-list">
+          
+            <div class="editorial-item editorial-item--static">
+              <span class="editorial-idx">4.1</span>
+              <div>
+                <div class="editorial-title"><span data-i18n="zh">LSwithyou 黑金船员证生成器（在线 + 离线双版）</span><span data-i18n="en">LSwithyou Black-Gold Crew Card Generator</span></div>
+                <p class="editorial-excerpt"><span data-i18n="zh">为创始船员定制的高颜值竖版编号证件生成工具，已用于真实社群批量发证</span><span data-i18n="en">Custom numbered membership card generator shipped for founding community members</span></p>
+              </div>
+              <div class="editorial-meta">
+                <span class="nowrap">Micro-Tool</span>
+              </div>
+            </div>
+            <div class="editorial-item editorial-item--static">
+              <span class="editorial-idx">4.2</span>
+              <div>
+                <div class="editorial-title"><span data-i18n="zh">KOSX 全套品牌视觉与自动质检交付</span><span data-i18n="en">KOSX Brand Visual System & QA Pipeline</span></div>
+                <p class="editorial-excerpt"><span data-i18n="zh">小红书 6 图 + 自动排版校验脚本、80×200cm 易拉宝 SVG、双面名片模板与 Ins 爆款视频逐帧复刻</span><span data-i18n="en">XHS 6-card deck + validator script, 80×200cm roll-up SVG, business cards & video replica</span></p>
+              </div>
+              <div class="editorial-meta">
+                <span class="nowrap">Visual Ops · QA</span>
+              </div>
+            </div>
+            <div class="editorial-item editorial-item--static">
+              <span class="editorial-idx">4.3</span>
+              <div>
+                <div class="editorial-title"><span data-i18n="zh">多垂类个人 IP + 深夜圆桌沉淀 + 复古风管理学 PPT</span><span data-i18n="en">10K+ Personal IP, Roundtables & Editorial Decks</span></div>
+                <p class="editorial-excerpt"><span data-i18n="zh">0 投放 10K+ 关注 / 单条 180 万+ 播放、48 万字圆桌实录、17 页法约尔复古可编辑 PPT 交付包</span><span data-i18n="en">10K+ organic audience, 12.5h archived roundtables & 17-slide editable editorial deck</span></p>
+              </div>
+              <div class="editorial-meta">
+                <span class="nowrap">Growth · Content</span>
+              </div>
+            </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shared Draggable macOS Liquid Glass Project Detail Window -->
+  <div class="mac-window" id="mac-window" role="dialog" aria-label="Project preview">
+    <div class="mac-win-bar" id="mac-win-bar">
+      <div class="mac-lights">
+        <span class="mac-light mac-light--red" id="mac-win-close" title="Close"></span>
+        <span class="mac-light mac-light--yellow"></span>
+        <span class="mac-light mac-light--green"></span>
+      </div>
+      <span id="mac-win-tag" style="font-size:12px;color:var(--muted);font-family:var(--font-mono);"></span>
+      <span style="width:42px;"></span>
+    </div>
+    <div class="mac-win-body">
+      <div class="cf-art art-shuangos" id="mac-win-art" style="margin-bottom:20px;border-radius:14px;"></div>
+      <h3 class="display-md" id="mac-win-title" style="margin-bottom:10px;"></h3>
+      <p class="muted" id="mac-win-desc" style="margin:0;font-size:14.5px;line-height:1.72;"></p>
+    </div>
+  </div></main>
+  
+  <footer class="finale-section" role="contentinfo">
+    <div class="container">
+      <div class="name-assembly-wrap" id="name-assembly-wrap">
+        <div class="name-assembly" aria-label="LIANG SHUANG">
+          <span class="name-char">L</span><span class="name-char">I</span><span class="name-char">A</span><span class="name-char">N</span><span class="name-char">G</span><span class="name-space" aria-hidden="true"></span><span class="name-char">S</span><span class="name-char">H</span><span class="name-char">U</span><span class="name-char">A</span><span class="name-char">N</span><span class="name-char">G</span>
+        </div>
+      </div>
+
+      <!-- Flat Pure-Black Pipu Two-Tier Footer -->
+      <div class="footer-top-bar">
+        <nav class="footer-pages" aria-label="Footer Secondary Pages">
+          <a href="/now/"><span data-i18n="zh">现在</span><span data-i18n="en">Now</span></a>
+          <a href="/milestones/"><span data-i18n="zh">里程碑</span><span data-i18n="en">Milestones</span></a>
+          <a href="/uses/"><span data-i18n="zh">好物</span><span data-i18n="en">Uses</span></a>
+          <a href="/friends/"><span data-i18n="zh">好友</span><span data-i18n="en">Friends</span></a>
+          <a href="/faq/">FAQ</a>
+          <a href="/resume/"><span data-i18n="zh">简历</span><span data-i18n="en">Resume</span></a>
+        </nav>
+
+        <div class="footer-socials" aria-label="Social Icons">
+          <a class="footer-social-btn" href="https://x.com/LiangShuang2026" target="_blank" rel="noopener" aria-label="X Twitter">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <button class="footer-social-btn" type="button" data-copy="LSwithyou2026" data-toast-zh="已复制微信号 LSwithyou2026" data-toast-en="Copied WeChat: LSwithyou2026" aria-label="WeChat">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </button>
+          <a class="footer-social-btn" href="mailto:helloliangshuang@gmail.com" aria-label="Email">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          </a>
+          <a class="footer-social-btn" href="https://club.liangshuang.me/" target="_blank" rel="noopener" aria-label="LSwithyou Club">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-meta-bar">
+        <div>
+          <a class="footer-dev-chip" href="/milestones/"><span data-i18n="zh">开发日志</span><span data-i18n="en">Changelog</span></a>
+          <p class="footer-credit"><span data-i18n="zh">网站版本：3.1 — 持续打磨与迭代中...</span><span data-i18n="en">Version 3.1 — Continuously crafted in public...</span></p>
+          <p class="footer-credit"><span data-i18n="zh">本站由 梁爽 (Vera Liang) 设计与构建 · 纯静态架构 + SEO/GEO 原生支持</span><span data-i18n="en">Designed & built by Vera Liang · Pure Static + Native SEO/GEO</span></p>
+          <div class="footer-pipe-links">
+            <a href="/rss.xml">RSS</a>
+            <span class="footer-pipe-sep">|</span>
+            <a href="/sitemap.xml"><span data-i18n="zh">站点地图</span><span data-i18n="en">Sitemap</span></a>
+            <span class="footer-pipe-sep">|</span>
+            <a href="/llms.txt">llms.txt</a>
+            <span class="footer-pipe-sep">|</span>
+            <a href="https://club.liangshuang.me/" target="_blank" rel="noopener">Club ↗</a>
+            <span class="footer-pipe-sep">|</span>
+            <a href="https://lab.liangshuang.me/" target="_blank" rel="noopener">Lab ↗</a>
+          </div>
+        </div>
+
+        <button class="footer-lang-btn" type="button" data-lang-toggle data-lang-full aria-label="Toggle language">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span>简体中文</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+  </button>
+
+  <div class="modal-backdrop" id="contact-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 class="modal-title" id="contact-modal-title"><span data-i18n="zh">和我链接</span><span data-i18n="en">Connect with Me</span></h3>
+        <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+      </div>
+      <p class="muted" style="margin:0;font-size:14.5px;line-height:1.65;">
+        <span data-i18n="zh" id="modal-context-zh">微信添加请备注来意（Web3 实习 / 合作 / 社群 / Coffee Chat），看到会尽快回复。</span>
+        <span data-i18n="en" id="modal-context-en">Include brief context (Web3 internship, collab, or coffee chat).</span>
+      </p>
+      <div class="contact-rows">
+        <button class="contact-row" type="button" data-copy="LSwithyou2026" data-toast-zh="已复制微信号 LSwithyou2026（记得备注来意）" data-toast-en="Copied WeChat ID: LSwithyou2026">
+          <div>
+            <div class="contact-row-label"><span data-i18n="zh">微信（推荐，备注来意）</span><span data-i18n="en">WeChat (Add with note)</span></div>
+            <div class="contact-row-val">LSwithyou2026</div>
+          </div>
+          <span class="contact-row-action"><span data-i18n="zh">一键复制</span><span data-i18n="en">Copy</span></span>
+        </button>
+        <button class="contact-row" type="button" data-copy="helloliangshuang@gmail.com" data-toast-zh="已复制邮箱 helloliangshuang@gmail.com" data-toast-en="Copied email: helloliangshuang@gmail.com">
+          <div>
+            <div class="contact-row-label"><span data-i18n="zh">邮件（Web3 实习 / 海外合作）</span><span data-i18n="en">Email (Internships / Collab)</span></div>
+            <div class="contact-row-val">helloliangshuang@gmail.com</div>
+          </div>
+          <span class="contact-row-action"><span data-i18n="zh">一键复制</span><span data-i18n="en">Copy</span></span>
+        </button>
+        <a class="contact-row" href="https://x.com/LiangShuang2026" target="_blank" rel="noopener">
+          <div>
+            <div class="contact-row-label">X (Twitter)</div>
+            <div class="contact-row-val">@LiangShuang2026</div>
+          </div>
+          <span class="contact-row-action"><span data-i18n="zh">前往主页 ↗</span><span data-i18n="en">Open ↗</span></span>
+        </a>
+        <a class="contact-row" href="https://club.liangshuang.me/" target="_blank" rel="noopener">
+          <div>
+            <div class="contact-row-label"><span data-i18n="zh">LSwithyou 进阶群姐妹站</span><span data-i18n="en">LSwithyou Club Sister Site</span></div>
+            <div class="contact-row-val">club.liangshuang.me</div>
+          </div>
+          <span class="contact-row-action"><span data-i18n="zh">去逛逛 ↗</span><span data-i18n="en">Visit ↗</span></span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="egg-backdrop" id="egg-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="egg-title">
+    <div class="egg-card" id="egg-card">
+      <div class="egg-fx-layer" id="egg-fx"></div>
+      <div class="egg-flash" id="egg-flash"></div>
+      <button class="egg-close" type="button" data-close-egg aria-label="Close">×</button>
+      <div class="egg-visual" id="egg-visual"></div>
+      <div class="egg-tag" id="egg-tag"></div>
+      <h3 class="egg-title" id="egg-title"></h3>
+      <p class="egg-story" id="egg-story"></p>
+      <div class="btn-row" style="justify-content:center;" id="egg-actions"></div>
+      <div class="egg-result" id="egg-result"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>

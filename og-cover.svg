@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#F5F5F7"/>
+  <rect x="64" y="64" width="1072" height="502" rx="38" fill="#000000"/>
+  <text x="120" y="142" fill="#86868B" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, sans-serif" font-size="24" font-weight="500">liangshuang.me · Vera Liang · Shanghai</text>
+  <text x="120" y="295" fill="#F5F5F7" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, sans-serif" font-size="78" font-weight="700" letter-spacing="-2">Hi，我是梁爽。</text>
+  <text x="120" y="366" fill="#86868B" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, sans-serif" font-size="28" font-weight="400">AI × Web3 Builder · Ex-Intern @ KOSX.ai &amp; THE Group</text>
+  <line x1="120" y1="442" x2="1080" y2="442" stroke="#242426" stroke-width="1"/>
+  <text x="120" y="500" fill="#F5F5F7" font-family="SF Mono, Menlo, monospace" font-size="22">2,100 km Tibet  ·  32.5M ShuangOS  ·  10K+ Audience  ·  LSwithyou</text>
+</svg>
