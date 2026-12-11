@@ -221,8 +221,8 @@
 
     function openModal(noteZh, noteEn) {
       if (!modal) return;
-      if (modalContextZh) modalContextZh.textContent = noteZh || "微信添加请备注来意（Web3 实习 / 合作 / 社群 / Coffee Chat），看到会尽快回复。";
-      if (modalContextEn) modalContextEn.textContent = noteEn || "Include a brief note (Web3 internship, collab, or coffee chat).";
+      if (modalContextZh) modalContextZh.textContent = noteZh || "欢迎直接发邮件或在 X 私信聊（Web3 实习 / 项目交流），看到会尽快回复。";
+      if (modalContextEn) modalContextEn.textContent = noteEn || "Reach out via email or X DM (Web3 internships / projects).";
       modal.classList.add("is-open");
       modal.setAttribute("aria-hidden", "false");
     }
@@ -757,50 +757,7 @@
       });
     });
 
-    /* ---- 5. Buy Me a Coffee Selector + Zshgdemoni Tear-Off Ticket (/about/) ---- */
-    const coffeeTiers = document.querySelectorAll("[data-coffee-tier]");
-    const coffeeBtn = document.getElementById("coffee-cta");
-    if (coffeeTiers.length && coffeeBtn) {
-      coffeeTiers.forEach((t) => {
-        t.addEventListener("click", () => {
-          coffeeTiers.forEach((x) => x.classList.remove("is-active"));
-          t.classList.add("is-active");
-          const labelZh = t.getAttribute("data-label-zh");
-          const labelEn = t.getAttribute("data-label-en");
-          coffeeBtn.setAttribute("data-note-zh", `感谢请我喝「${labelZh}」☕ 添加微信 LSwithyou2026 或备注来意，我会把你的名字记进致谢名单！`);
-          coffeeBtn.setAttribute("data-note-en", `Thanks for the "${labelEn}" ☕ Reach out via WeChat LSwithyou2026 or email—I'd love to say thanks personally.`);
-        });
-      });
-    }
-
-    const ticketWrap = document.getElementById("ticket-wrap");
-    const tearTriggers = document.querySelectorAll("[data-tear-ticket]");
-    const resetTicket = document.getElementById("reset-ticket");
-    if (ticketWrap && tearTriggers.length) {
-      tearTriggers.forEach((tr) => {
-        tr.addEventListener("click", () => {
-          if (!ticketWrap.classList.contains("is-torn")) {
-            ticketWrap.classList.add("is-torn");
-            const lang = root.getAttribute("data-lang");
-            showToast(lang === "en" ? "Ticket torn — direct contact unlocked!" : "票根已撕开，欢迎直接来聊");
-          }
-        });
-      });
-      if (resetTicket) resetTicket.addEventListener("click", () => ticketWrap.classList.remove("is-torn"));
-    }
-
-    /* ---- 5b. /build/ 3-Scheme Live Interactive Switcher (A: Bento · B: Cover Flow · C: macOS Shelf) ---- */
-    const demoTabs = Array.from(document.querySelectorAll("[data-demo-tab]"));
-    const demoPanes = Array.from(document.querySelectorAll("[data-demo-pane]"));
-    if (demoTabs.length && demoPanes.length) {
-      demoTabs.forEach((tab) => {
-        tab.addEventListener("click", () => {
-          const target = tab.getAttribute("data-demo-tab");
-          demoTabs.forEach((t) => t.classList.toggle("is-active", t === tab));
-          demoPanes.forEach((p) => p.classList.toggle("is-active", p.getAttribute("data-demo-pane") === target));
-        });
-      });
-    }
+    /* ---- 5. /build/ Apple Cover Flow Carousel & Draggable Project Window ---- */
 
     // Scheme B: Apple Cover Flow Carousel
     const cfCards = Array.from(document.querySelectorAll("[data-cf-card]"));

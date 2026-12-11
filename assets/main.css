@@ -1937,6 +1937,12 @@ html.has-svg-lens .nav-glass-lens {
   color: var(--band-alt-muted);
   flex: 1;
 }
+.help-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+}
 .help-link {
   display: inline-flex;
   align-items: center;
@@ -1948,8 +1954,13 @@ html.has-svg-lens .nav-glass-lens {
   border-bottom: 1px solid var(--band-alt-line);
   transition: border-color 0.25s var(--ease), opacity 0.25s var(--ease), transform 0.25s var(--ease);
 }
+.help-link--subtle {
+  color: var(--band-alt-muted);
+  font-weight: 500;
+}
 .help-link:hover {
   border-color: var(--band-alt-fg);
+  color: var(--band-alt-fg);
   transform: translateY(-1px);
 }
 
