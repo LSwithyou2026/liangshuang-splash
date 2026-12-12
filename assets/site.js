@@ -104,12 +104,15 @@
       });
     });
 
+    let resetTypewriter = () => {};
+
     document.querySelectorAll("[data-lang-toggle]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const next = root.getAttribute("data-lang") === "en" ? "zh" : "en";
         root.setAttribute("data-lang", next);
         localStorage.setItem("ls-lang", next);
         updateToggleLabels();
+        resetTypewriter();
         setTimeout(() => positionDroplet(true), 20);
       });
     });
@@ -244,6 +247,7 @@
         closeModal();
         closeEggModal();
         closeMacWindow();
+        if (typeof closeCaseDrawer === "function") closeCaseDrawer();
         if (drawer) drawer.classList.remove("is-open");
       }
     });
@@ -426,35 +430,61 @@
       const phrasesZh = [
         "是探索 AI × Web3 无限可能的见证。",
         "用 ShuangOS 与真实作品完成社会化成长。",
-        "正在寻找 Web3 实习与同频的共建者。"
+        "正在寻找 AI / Web3 实习与同频的共建者。"
       ];
       const phrasesEn = [
         "exploring what’s possible at AI × Web3.",
         "shipping ShuangOS, clubs & real products.",
-        "currently open to Web3 internships."
+        "currently open to AI / Web3 internships."
       ];
-      let pIdx = 0, cIdx = phrasesZh[0].length, deleting = true;
+      let pIdx = 0;
+      let cIdx = 0;
+      let deleting = true;
+      let twTimer = null;
+
+      function currentPhrases() {
+        return root.getAttribute("data-lang") === "en" ? phrasesEn : phrasesZh;
+      }
+
       function tickType() {
-        const list = root.getAttribute("data-lang") === "en" ? phrasesEn : phrasesZh;
+        const list = currentPhrases();
         const current = list[pIdx % list.length];
         if (!deleting) {
           cIdx++;
           twEl.textContent = current.slice(0, cIdx);
-          if (cIdx >= current.length) { deleting = true; setTimeout(tickType, 3200); return; }
-          setTimeout(tickType, 48);
+          if (cIdx >= current.length) {
+            deleting = true;
+            twTimer = setTimeout(tickType, 3200);
+            return;
+          }
+          twTimer = setTimeout(tickType, 48);
         } else {
           cIdx--;
           if (cIdx <= 0) {
-            deleting = false; pIdx++;
-            const nextList = root.getAttribute("data-lang") === "en" ? phrasesEn : phrasesZh;
-            cIdx = 1; twEl.textContent = nextList[pIdx % nextList.length].slice(0, 1);
-            setTimeout(tickType, 220); return;
+            deleting = false;
+            pIdx++;
+            const nextList = currentPhrases();
+            cIdx = 1;
+            twEl.textContent = nextList[pIdx % nextList.length].slice(0, 1);
+            twTimer = setTimeout(tickType, 220);
+            return;
           }
           twEl.textContent = current.slice(0, cIdx);
-          setTimeout(tickType, 24);
+          twTimer = setTimeout(tickType, 24);
         }
       }
-      setTimeout(tickType, 2800);
+
+      resetTypewriter = () => {
+        if (twTimer) clearTimeout(twTimer);
+        const list = currentPhrases();
+        pIdx = 0;
+        cIdx = list[0].length;
+        deleting = true;
+        twEl.textContent = list[0];
+        twTimer = setTimeout(tickType, 2800);
+      };
+
+      resetTypewriter();
     }
 
     /* ---- 2. Gentle Text Emergence ---- */
@@ -911,10 +941,271 @@
       });
     }
 
-    /* ---- 5.5 Smooth Scroll-to-Top Hint Buttons ---- */
+    /* ---- 5.5 Hero Full-Width Photo Ribbon + Draggable Scrubber Progress Bar ---- */
+    const heroRibbon = document.getElementById("hero-ribbon");
+    const ribbonWrap = document.getElementById("ribbon-scrubber-wrap");
+    const ribbonTrack = document.getElementById("ribbon-track");
+    const ribbonThumb = document.getElementById("ribbon-thumb");
+    const ribbonPrev = document.getElementById("ribbon-prev");
+    const ribbonNext = document.getElementById("ribbon-next");
+
+    if (heroRibbon && ribbonTrack && ribbonThumb) {
+      function syncRibbonScrubber() {
+        const viewW = heroRibbon.clientWidth;
+        const totalW = heroRibbon.scrollWidth;
+        const maxScroll = Math.max(0, totalW - viewW);
+
+        if (ribbonWrap) ribbonWrap.classList.toggle("is-hidden", maxScroll <= 4);
+        if (maxScroll <= 4) return;
+
+        const ratio = Math.min(1, viewW / totalW);
+        const railW = ribbonTrack.clientWidth || 1;
+        const thumbW = Math.max(44, Math.round(railW * ratio));
+        const progress = Math.max(0, Math.min(1, heroRibbon.scrollLeft / maxScroll));
+        const maxThumbX = Math.max(0, railW - thumbW);
+
+        ribbonThumb.style.width = `${thumbW}px`;
+        ribbonThumb.style.transform = `translate3d(${(progress * maxThumbX).toFixed(1)}px, 0, 0)`;
+        ribbonTrack.setAttribute("aria-valuenow", String(Math.round(progress * 100)));
+
+        if (ribbonPrev) ribbonPrev.disabled = heroRibbon.scrollLeft <= 2;
+        if (ribbonNext) ribbonNext.disabled = heroRibbon.scrollLeft >= maxScroll - 2;
+      }
+
+      heroRibbon.addEventListener("scroll", syncRibbonScrubber, { passive: true });
+      window.addEventListener("resize", syncRibbonScrubber, { passive: true });
+      window.addEventListener("load", syncRibbonScrubber);
+      heroRibbon.querySelectorAll("img").forEach((img) => {
+        if (!img.complete) img.addEventListener("load", syncRibbonScrubber, { once: true });
+      });
+
+      // Click / drag directly on the progress scrubber bar
+      let scrubbing = false;
+      function scrubFromClientX(clientX) {
+        const rect = ribbonTrack.getBoundingClientRect();
+        const thumbW = ribbonThumb.offsetWidth || 44;
+        const usable = Math.max(1, rect.width - thumbW);
+        const raw = (clientX - rect.left - thumbW * 0.5) / usable;
+        const p = Math.max(0, Math.min(1, raw));
+        const maxScroll = Math.max(0, heroRibbon.scrollWidth - heroRibbon.clientWidth);
+        heroRibbon.scrollLeft = p * maxScroll;
+      }
+
+      ribbonTrack.addEventListener("pointerdown", (e) => {
+        scrubbing = true;
+        ribbonTrack.classList.add("is-scrubbing");
+        ribbonTrack.setPointerCapture(e.pointerId);
+        scrubFromClientX(e.clientX);
+      });
+      ribbonTrack.addEventListener("pointermove", (e) => {
+        if (scrubbing) scrubFromClientX(e.clientX);
+      });
+      const stopScrub = () => {
+        scrubbing = false;
+        ribbonTrack.classList.remove("is-scrubbing");
+      };
+      ribbonTrack.addEventListener("pointerup", stopScrub);
+      ribbonTrack.addEventListener("pointercancel", stopScrub);
+
+      // Keyboard scrubbing on track focus
+      ribbonTrack.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") heroRibbon.scrollBy({ left: 320, behavior: "smooth" });
+        if (e.key === "ArrowLeft") heroRibbon.scrollBy({ left: -320, behavior: "smooth" });
+      });
+
+      // Mouse drag-to-scroll directly on the photo strip (desktop convenience)
+      let draggingRibbon = false;
+      let dragStartX = 0;
+      let dragStartLeft = 0;
+      heroRibbon.addEventListener("pointerdown", (e) => {
+        if (e.pointerType !== "mouse" || e.button !== 0) return;
+        draggingRibbon = true;
+        dragStartX = e.clientX;
+        dragStartLeft = heroRibbon.scrollLeft;
+        heroRibbon.classList.add("is-dragging");
+        heroRibbon.setPointerCapture(e.pointerId);
+      });
+      heroRibbon.addEventListener("pointermove", (e) => {
+        if (!draggingRibbon) return;
+        heroRibbon.scrollLeft = dragStartLeft - (e.clientX - dragStartX);
+      });
+      const stopDragRibbon = () => {
+        draggingRibbon = false;
+        heroRibbon.classList.remove("is-dragging");
+      };
+      heroRibbon.addEventListener("pointerup", stopDragRibbon);
+      heroRibbon.addEventListener("pointercancel", stopDragRibbon);
+
+      // Arrow nudge buttons
+      if (ribbonPrev) ribbonPrev.addEventListener("click", () => heroRibbon.scrollBy({ left: -460, behavior: "smooth" }));
+      if (ribbonNext) ribbonNext.addEventListener("click", () => heroRibbon.scrollBy({ left: 460, behavior: "smooth" }));
+
+      syncRibbonScrubber();
+    }
+
+    /* ---- 5.6 Smooth Scroll-to-Top Hint Buttons ---- */
     document.querySelectorAll("[data-scroll-top]").forEach((btn) => {
       btn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
     });
+
+    /* ---- 5.5 Workshop Scheme 2: Category Filter + Left Pure Titles + Right Tilting Stage + Case Drawer ---- */
+    let closeCaseDrawer = null;
+    const workshopRoot = document.getElementById("workshop-root");
+    if (workshopRoot) {
+      const catBtns = Array.from(workshopRoot.querySelectorAll("[data-w-cat]"));
+      const items = Array.from(workshopRoot.querySelectorAll("[data-w-item]"));
+      const panels = Array.from(workshopRoot.querySelectorAll("[data-w-panel]"));
+      const tiltFrame = document.getElementById("workshop-tilt-frame");
+      const capZh = document.getElementById("workshop-cap-zh");
+      const capEn = document.getElementById("workshop-cap-en");
+      const openTrigger = document.getElementById("workshop-open-detail");
+
+      const caseBackdrop = document.getElementById("case-drawer");
+      const caseClose = document.getElementById("case-close");
+      const caseCat = document.getElementById("case-cat");
+      const caseMedia = document.getElementById("case-media");
+      const caseTitle = document.getElementById("case-title");
+      const caseSummary = document.getElementById("case-summary");
+      const caseProof = document.getElementById("case-proof");
+      const caseActions = document.getElementById("case-actions");
+
+      let activeId = items[0] ? items[0].dataset.id : "";
+
+      function getItemById(id) {
+        return items.find((el) => el.dataset.id === id) || items[0];
+      }
+
+      function activateProject(id) {
+        const item = getItemById(id);
+        if (!item) return;
+        activeId = item.dataset.id;
+        items.forEach((el) => el.classList.toggle("is-active", el.dataset.id === activeId));
+        panels.forEach((p) => {
+          const on = p.dataset.id === activeId;
+          p.classList.toggle("is-active", on);
+          const vid = p.querySelector("video");
+          if (vid) {
+            if (on) vid.play().catch(() => {});
+            else vid.pause();
+          }
+        });
+        if (capZh) capZh.textContent = item.dataset.oneZh || "";
+        if (capEn) capEn.textContent = item.dataset.oneEn || "";
+      }
+
+      function renderCaseContent(item) {
+        if (!item || !caseBackdrop) return;
+        const isEn = root.getAttribute("data-lang") === "en";
+        if (caseCat) caseCat.textContent = `${isEn ? item.dataset.catEn : item.dataset.catZh} · ${item.dataset.badge || ""}`;
+        if (caseTitle) caseTitle.textContent = isEn ? item.dataset.titleEn : item.dataset.titleZh;
+        if (caseSummary) caseSummary.textContent = isEn ? item.dataset.oneEn : item.dataset.oneZh;
+        if (caseProof) caseProof.textContent = isEn ? item.dataset.proofEn : item.dataset.proofZh;
+        if (caseMedia) {
+          const panel = panels.find((p) => p.dataset.id === item.dataset.id);
+          caseMedia.innerHTML = panel ? panel.innerHTML : "";
+        }
+        if (caseActions) {
+          caseActions.innerHTML = "";
+          const href = item.dataset.href;
+          if (href) {
+            const a = document.createElement("a");
+            a.className = "btn btn--primary";
+            a.href = href;
+            if (item.dataset.external === "1") {
+              a.target = "_blank";
+              a.rel = "noopener";
+            }
+            a.textContent = isEn ? (item.dataset.linkEn || "Open Link ↗") : (item.dataset.linkZh || "查看相关内容 →");
+            caseActions.appendChild(a);
+          }
+          const closeBtn = document.createElement("button");
+          closeBtn.type = "button";
+          closeBtn.className = "btn btn--glass";
+          closeBtn.textContent = isEn ? "Close" : "关闭";
+          closeBtn.addEventListener("click", () => closeCaseDrawer());
+          caseActions.appendChild(closeBtn);
+        }
+      }
+
+      function openCaseDrawer(id) {
+        const item = getItemById(id || activeId);
+        if (!item || !caseBackdrop) return;
+        activateProject(item.dataset.id);
+        renderCaseContent(item);
+        caseBackdrop.classList.add("is-open");
+        caseBackdrop.setAttribute("aria-hidden", "false");
+      }
+
+      closeCaseDrawer = () => {
+        if (!caseBackdrop) return;
+        caseBackdrop.classList.remove("is-open");
+        caseBackdrop.setAttribute("aria-hidden", "true");
+      };
+
+      items.forEach((item) => {
+        item.addEventListener("pointerenter", () => activateProject(item.dataset.id));
+        item.addEventListener("focus", () => activateProject(item.dataset.id));
+        item.addEventListener("click", () => {
+          if (window.innerWidth <= 900 && item.dataset.id !== activeId) {
+            activateProject(item.dataset.id);
+          } else {
+            openCaseDrawer(item.dataset.id);
+          }
+        });
+      });
+
+      if (tiltFrame) {
+        tiltFrame.addEventListener("click", () => openCaseDrawer(activeId));
+        tiltFrame.addEventListener("pointermove", (e) => {
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+          const r = tiltFrame.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width;
+          const py = (e.clientY - r.top) / r.height;
+          const rotY = (px - 0.5) * 6.5;
+          const rotX = (0.5 - py) * 5.2;
+          tiltFrame.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
+          tiltFrame.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
+          tiltFrame.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale(1.012)`;
+        });
+        tiltFrame.addEventListener("pointerleave", () => {
+          tiltFrame.style.transform = "rotateX(0deg) rotateY(0deg) scale(1)";
+        });
+      }
+
+      if (openTrigger) openTrigger.addEventListener("click", () => openCaseDrawer(activeId));
+      if (caseClose) caseClose.addEventListener("click", closeCaseDrawer);
+      if (caseBackdrop) {
+        caseBackdrop.addEventListener("click", (e) => { if (e.target === caseBackdrop) closeCaseDrawer(); });
+      }
+
+      catBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const cat = btn.dataset.wCat;
+          catBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+          let firstVisible = null;
+          items.forEach((el) => {
+            const match = cat === "all" || el.dataset.cat === cat;
+            el.classList.toggle("is-hidden", !match);
+            if (match && !firstVisible) firstVisible = el;
+          });
+          const curItem = getItemById(activeId);
+          if (!curItem || curItem.classList.contains("is-hidden")) {
+            if (firstVisible) activateProject(firstVisible.dataset.id);
+          }
+        });
+      });
+
+      // Keep open drawer language synced when user clicks EN/ZH
+      document.querySelectorAll("[data-lang-toggle]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (caseBackdrop && caseBackdrop.classList.contains("is-open")) {
+            setTimeout(() => renderCaseContent(getItemById(activeId)), 10);
+          }
+        });
+      });
+
+      activateProject(activeId);
+    }
 
     /* ---- 6. Scroll Engine: Nav Scale + Back-to-Top + Punk Wordcloud + Punk Name Assembly ---- */
     const backTopBtn = document.getElementById("back-to-top");

@@ -5,18 +5,18 @@
 ## Verified Highlights (Proof of Work)
 - KOSX.ai (Aug–Nov 2026, Growth & Product Operations Intern): Shipped companion mini-programs with AI coding tools, built generative AI content/visual assets, and coordinated X Spaces & workshop speakers.
 - THE Group (Jul–Aug 2026, Business Development & B2B Research Intern): Built a custom automated B2B lead generation workflow and multi-metric C-suite prospect database.
-- ShuangOS: Model-agnostic personal AI knowledge base consolidating 2,893 documents (~32.57M chars) across 7 AI tools with SQLite FTS5 search.
+- ShuangOS: Model-agnostic personal AI knowledge base consolidating 2,890+ documents (32M+ chars) across 7 AI tools with SQLite FTS5 search.
 - Personal Brand & Community: 10,000+ followers across niches (6K–7K fitness & wellness + ~4K AI/Vibe Coding/Web3 IP, 1.8M+ debut video views); founder of LSwithyou Club (https://club.liangshuang.me/).
 - Endurance: Cycled 2,100 km Sichuan–Tibet highway to Lhasa at age 17.
 
 ## Core Pages
 - Home: https://liangshuang.me/
-- Projects & Archive: https://liangshuang.me/build/ (AI Lab: https://lab.liangshuang.me/)
+- Projects & Archive: https://liangshuang.me/build/
 - Writing & Guides: https://liangshuang.me/writing/
 - Resume (HR): https://liangshuang.me/resume/
 
 ## Primary First-Hand Essays
-- [为什么我把 3,255 万字塞进本地 ShuangOS，把 90% 的重复固定成 Skill](https://liangshuang.me/writing/shuangos-personal-ai-context/) (2026-12-09): 每次打开新对话都要重新向 AI 解释你是谁、你要什么风格，是最隐蔽的精力摩擦。这篇复盘我如何把跨 7 个 AI 工具的 2,886 份历史文档沉淀成模型解耦的个人底座。
+- [为什么我把 3,200 万字+ 塞进本地 ShuangOS，把 90% 的重复固定成 Skill](https://liangshuang.me/writing/shuangos-personal-ai-context/) (2026-12-09): 每次打开新对话都要重新向 AI 解释你是谁、你要什么风格，是最隐蔽的精力摩擦。这篇复盘我如何把跨 7 个 AI 工具的 2,890+ 份历史文档沉淀成模型解耦的个人底座。
 - [大一准备找 Web3 实习：精读比特币白皮书、建英文分发与停止美化准备动作](https://liangshuang.me/writing/build-in-public-web3-and-distribution/) (2026-12-09): 记录决定切入 Web3 实习前两天的真实行动：为什么直接读比特币白皮书原文比看十个二手解说更有效，以及我如何克服“追求表面繁荣”去搭中英文分发和 LinkedIn。
 - [商业世界先找需求方再找供货方：19 岁从 0 跑通 ¥199 付费社群的真实复盘](https://liangshuang.me/writing/from-zero-to-first-paid-community/) (2026-12-08): 为什么我坚决反对大学生一上来就成体系报班买“安慰感”，以及在深漂 37 天后，我如何用不逼单、不做虚假承诺的方式跑通 LSwithyou 进阶群与 4 场深夜圆桌。
 

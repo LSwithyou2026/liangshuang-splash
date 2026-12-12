@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>为什么我把 3,255 万字塞进本地 ShuangOS，把 90% 的重复固定成 Skill — 梁爽</title>
-  <meta name="description" content="每次打开新对话都要重新向 AI 解释你是谁、你要什么风格，是最隐蔽的精力摩擦。这篇复盘我如何把跨 7 个 AI 工具的 2,886 份历史文档沉淀成模型解耦的个人底座。" />
+  <title>为什么我把 3,200 万字+ 塞进本地 ShuangOS，把 90% 的重复固定成 Skill — 梁爽</title>
+  <meta name="description" content="每次打开新对话都要重新向 AI 解释你是谁、你要什么风格，是最隐蔽的精力摩擦。这篇复盘我如何把跨 7 个 AI 工具的 2,890+ 份历史文档沉淀成模型解耦的个人底座。" />
   <link rel="canonical" href="https://liangshuang.me/writing/shuangos-personal-ai-context/" />
   <link rel="alternate" type="application/rss+xml" title="梁爽 · Vera Liang RSS" href="/rss.xml" />
 
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="为什么我把 3,255 万字塞进本地 ShuangOS，把 90% 的重复固定成 Skill — 梁爽" />
-  <meta property="og:description" content="每次打开新对话都要重新向 AI 解释你是谁、你要什么风格，是最隐蔽的精力摩擦。这篇复盘我如何把跨 7 个 AI 工具的 2,886 份历史文档沉淀成模型解耦的个人底座。" />
+  <meta property="og:title" content="为什么我把 3,200 万字+ 塞进本地 ShuangOS，把 90% 的重复固定成 Skill — 梁爽" />
+  <meta property="og:description" content="每次打开新对话都要重新向 AI 解释你是谁、你要什么风格，是最隐蔽的精力摩擦。这篇复盘我如何把跨 7 个 AI 工具的 2,890+ 份历史文档沉淀成模型解耦的个人底座。" />
   <meta property="og:url" content="https://liangshuang.me/writing/shuangos-personal-ai-context/" />
-  <meta property="og:image" content="https://liangshuang.me/og-cover.svg" />
+  <meta property="og:image" content="https://liangshuang.me/og-cover.png" />
   <meta property="og:site_name" content="梁爽 · Vera Liang" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@LiangShuang2026" />
-  <meta name="twitter:title" content="为什么我把 3,255 万字塞进本地 ShuangOS，把 90% 的重复固定成 Skill — 梁爽" />
-  <meta name="twitter:description" content="每次打开新对话都要重新向 AI 解释你是谁、你要什么风格，是最隐蔽的精力摩擦。这篇复盘我如何把跨 7 个 AI 工具的 2,886 份历史文档沉淀成模型解耦的个人底座。" />
-  <meta name="twitter:image" content="https://liangshuang.me/og-cover.svg" />
+  <meta name="twitter:title" content="为什么我把 3,200 万字+ 塞进本地 ShuangOS，把 90% 的重复固定成 Skill — 梁爽" />
+  <meta name="twitter:description" content="每次打开新对话都要重新向 AI 解释你是谁、你要什么风格，是最隐蔽的精力摩擦。这篇复盘我如何把跨 7 个 AI 工具的 2,890+ 份历史文档沉淀成模型解耦的个人底座。" />
+  <meta name="twitter:image" content="https://liangshuang.me/og-cover.png" />
 
   <script>
     (function(){
@@ -29,9 +29,9 @@
       if (l === "en" || l === "zh") document.documentElement.setAttribute("data-lang", l);
     })();
   </script>
-  <link rel="stylesheet" href="/assets/tokens.css" />
-  <link rel="stylesheet" href="/assets/main.css" />
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"为什么我把 3,255 万字塞进本地 ShuangOS，把 90% 的重复固定成 Skill","description":"每次打开新对话都要重新向 AI 解释你是谁、你要什么风格，是最隐蔽的精力摩擦。这篇复盘我如何把跨 7 个 AI 工具的 2,886 份历史文档沉淀成模型解耦的个人底座。","datePublished":"2026-12-09","dateModified":"2026-12-09","author":{"@type":"Person","name":"梁爽","alternateName":"Vera Liang","url":"https://liangshuang.me"},"mainEntityOfPage":"https://liangshuang.me/writing/shuangos-personal-ai-context/"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"普通人有必要搭建像 ShuangOS 这样的本地知识库吗？","acceptedAnswer":{"@type":"Answer","text":"如果你每天都在反复和不同 AI 解释自己的背景、业务和写作风格，非常值得。不需要一开始就追求几千万字，先写好 SELF（你是谁）、STYLE（你的文风红线）和 NOW（当下主线）这三个 Markdown 文件，就能立刻减少 80% 的重复沟通。"}},{"@type":"Question","name":"为什么要强调「模型解耦」而不是直接存在某个 AI 的 Memory 里？","acceptedAnswer":{"@type":"Answer","text":"因为模型迭代太快了，今天主力用 ChatGPT，明天可能切去 Claude、Gemini 或 Codex。把资产存成纯文本 Markdown 留在自己电脑里，任何新工具进来只要读同一个入口文件就能无缝接管。"}},{"@type":"Question","name":"如何避免知识库变成只进不出的「电子松鼠症仓库」？","acceptedAnswer":{"@type":"Answer","text":"靠输出反哺输入：只在做真实项目（比如写网站、录口播、准备面试）时调用检索，并且把每次跑通的做事顺序直接固化成可复用的 Skill 或协议文档。"}}]}]</script>
+  <link rel="stylesheet" href="/assets/tokens.css?v=3.4" />
+  <link rel="stylesheet" href="/assets/main.css?v=3.4" />
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"为什么我把 3,200 万字+ 塞进本地 ShuangOS，把 90% 的重复固定成 Skill","description":"每次打开新对话都要重新向 AI 解释你是谁、你要什么风格，是最隐蔽的精力摩擦。这篇复盘我如何把跨 7 个 AI 工具的 2,890+ 份历史文档沉淀成模型解耦的个人底座。","datePublished":"2026-12-09","dateModified":"2026-12-09","author":{"@type":"Person","name":"梁爽","alternateName":"Vera Liang","url":"https://liangshuang.me"},"mainEntityOfPage":"https://liangshuang.me/writing/shuangos-personal-ai-context/"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"普通人有必要搭建像 ShuangOS 这样的本地知识库吗？","acceptedAnswer":{"@type":"Answer","text":"如果你每天都在反复和不同 AI 解释自己的背景、业务和写作风格，非常值得。不需要一开始就追求几千万字，先写好 SELF（你是谁）、STYLE（你的文风红线）和 NOW（当下主线）这三个 Markdown 文件，就能立刻减少 80% 的重复沟通。"}},{"@type":"Question","name":"为什么要强调「模型解耦」而不是直接存在某个 AI 的 Memory 里？","acceptedAnswer":{"@type":"Answer","text":"因为模型迭代太快了，今天主力用 ChatGPT，明天可能切去 Claude、Gemini 或 Codex。把资产存成纯文本 Markdown 留在自己电脑里，任何新工具进来只要读同一个入口文件就能无缝接管。"}},{"@type":"Question","name":"如何避免知识库变成只进不出的「电子松鼠症仓库」？","acceptedAnswer":{"@type":"Answer","text":"靠输出反哺输入：只在做真实项目（比如写网站、录口播、准备面试）时调用检索，并且把每次跑通的做事顺序直接固化成可复用的 Skill 或协议文档。"}}]}]</script>
 </head>
 <body>
   
@@ -86,14 +86,14 @@
         <span>·</span>
         <span>5 min</span>
       </div>
-      <h1 class="display-lg">为什么我把 3,255 万字塞进本地 ShuangOS，把 90% 的重复固定成 Skill</h1>
-      <div class="tldr-box"><div class="tldr-title"><span data-i18n="zh">核心结论 · TL;DR</span><span data-i18n="en">Key Takeaway · TL;DR</span></div><p style="margin:0;font-size:15px;line-height:1.75;color:var(--muted-strong);">AI 时代真正拉开差距的不是换了多少新工具，而是你有没有一套独立于单一模型的个人数字资产。我用 Markdown 分层（L0 核心身份 + L1 思考 + L2 语料）加本地 SQLite FTS5 索引搭建了 ShuangOS，让任何 Agent 接手任务都能在 10 秒内对齐我的真实背景与文风。</p></div>
-      <div class="prose"><p>周日晚上坐在书桌前赶一个任务时，你其实很清楚步骤：找资料、定结构、让 AI 帮着改写、最后交付。</p>
+      <h1 class="display-lg"><span data-i18n="zh">为什么我把 3,200 万字+ 塞进本地 ShuangOS，把 90% 的重复固定成 Skill</span><span data-i18n="en">Why I Built ShuangOS (32M+ Chars) to Eliminate AI Context Friction</span></h1>
+      <div class="tldr-box"><div class="tldr-title"><span data-i18n="zh">核心结论 · TL;DR</span><span data-i18n="en">Key Takeaway · TL;DR</span></div><p style="margin:0;font-size:15px;line-height:1.75;color:var(--muted-strong);"><span data-i18n="zh">AI 时代真正拉开差距的不是换了多少新工具，而是你有没有一套独立于单一模型的个人数字资产。我用 Markdown 分层（L0 核心身份 + L1 思考 + L2 语料）加本地 SQLite FTS5 索引搭建了 ShuangOS，让任何 Agent 接手任务都能在 10 秒内对齐我的真实背景与文风。</span><span data-i18n="en">The real edge in the AI era is not hopping between models—it is owning a model-agnostic personal context layer. I built ShuangOS with layered local Markdown (L0 core identity + L1 thinking + L2 raw corpus) and SQLite FTS5 so any Agent aligns with my real background and voice in 10 seconds.</span></p></div>
+      <div class="prose" data-i18n="zh"><p>周日晚上坐在书桌前赶一个任务时，你其实很清楚步骤：找资料、定结构、让 AI 帮着改写、最后交付。</p>
 <p>但最消耗人的往往不是任务本身，而是<strong>摩擦</strong>——每次打开一个新的聊天窗口，你都要重新解释一遍：我是谁、我正在做什么项目、别给我写那种“在这个飞速发展的时代”的工业味废话、我上次做到哪一步了。</p>
 <p>做完一次，方法论和踩过的坑就随着对话沉底被遗忘。下周再来一遍，同样的摩擦再发生一遍。</p>
 <h2>1. 畏难情绪，畏的往往不是难，而是模糊和摩擦</h2>
 <p>我用过 ChatGPT、DeepSeek、Codex、Cursor、Claude、Grok 和本地 Obsidian，越往后越发现一个现实：<strong>模型能力很快会趋同，但你喂给它的上下文质量，决定了它输出的是“通用模板”还是“只有你能写出来的东西”。</strong></p>
-<p>于是我花时间把过去两年散落在 7 个平台和本地笔记里的记录全部收拢起来，建了 <code>ShuangOS</code>：截至 2026 年 12 月，已经归档 <strong>2,886 份文档、约 3,255 万字</strong>，涵盖过往对话、4 场共 12.5 小时的社群深夜语音转写和公开复盘日记。</p>
+<p>于是我花时间把过去两年散落在 7 个平台和本地笔记里的记录全部收拢起来，建了 <code>ShuangOS</code>：截至 2026 年 12 月，已经归档 <strong>2,890+ 份文档、3,200 万字+</strong>，涵盖过往对话、4 场共 12.5 小时的社群深夜语音转写和公开复盘日记。</p>
 <h2>2. 我的三层极简结构（不靠复杂软件）</h2>
 <p>我不喜欢把系统搞得很重，整个 <code>ShuangOS</code> 本质上就是纯文本 Markdown + 一个轻量 SQLite FTS5 全文检索脚本：</p>
 <ul>
@@ -107,7 +107,26 @@
 <h2>3. 输出反哺输入，把重复动作变成资产</h2>
 <p>很多知识库死于“只收集不调用”。我现在强制自己执行一条原则：<strong>任何一次跑通的真实交付，结束前都顺手把关键决策和踩坑写回库里</strong>。</p>
 <p>下一次再遇到类似需求时，不是从零和 AI 磨合，而是直接站在上一版的肩膀上继续往前推。这才是个人在 AI 时代真正能沉淀下来的复利。</p></div>
-      <section class="faq-list" aria-label="FAQ"><h2 class="display-md" style="margin-bottom:16px;"><span data-i18n="zh">常见问题</span><span data-i18n="en">Frequently Asked</span></h2><details class="faq-item"><summary>普通人有必要搭建像 ShuangOS 这样的本地知识库吗？ <span aria-hidden="true">+</span></summary><p>如果你每天都在反复和不同 AI 解释自己的背景、业务和写作风格，非常值得。不需要一开始就追求几千万字，先写好 SELF（你是谁）、STYLE（你的文风红线）和 NOW（当下主线）这三个 Markdown 文件，就能立刻减少 80% 的重复沟通。</p></details><details class="faq-item"><summary>为什么要强调「模型解耦」而不是直接存在某个 AI 的 Memory 里？ <span aria-hidden="true">+</span></summary><p>因为模型迭代太快了，今天主力用 ChatGPT，明天可能切去 Claude、Gemini 或 Codex。把资产存成纯文本 Markdown 留在自己电脑里，任何新工具进来只要读同一个入口文件就能无缝接管。</p></details><details class="faq-item"><summary>如何避免知识库变成只进不出的「电子松鼠症仓库」？ <span aria-hidden="true">+</span></summary><p>靠输出反哺输入：只在做真实项目（比如写网站、录口播、准备面试）时调用检索，并且把每次跑通的做事顺序直接固化成可复用的 Skill 或协议文档。</p></details></section>
+      <div class="prose" data-i18n="en"><p>Sitting at your desk on a Sunday night trying to finish a real deliverable, the steps are usually obvious: gather context, structure the draft, iterate with AI, and ship.</p>
+<p>What drains your energy is rarely the task itself—it is <strong>friction</strong>. Every time you open a fresh chat window, you have to explain all over again who you are, what you are building, which hollow AI clichés to avoid, and where you left off last week.</p>
+<p>Once the task is done, the workflow and hard-won lessons sink to the bottom of an old chat thread. Next week, you pay the exact same friction tax again.</p>
+<h2>1. Procrastination usually fears ambiguity and friction, not difficulty</h2>
+<p>After working heavily across ChatGPT, DeepSeek, Codex, Cursor, Claude, Grok, and Obsidian, one pattern became unmistakable: <strong>frontier models converge fast, but the quality of context you feed them decides whether you get generic boilerplate or work that could only come from you.</strong></p>
+<p>So I pulled two years of scattered logs across 7 AI tools and local notes into <code>ShuangOS</code>. As of December 2026, it indexes <strong>2,890+ documents and 32M+ characters</strong>—including historical AI conversations, 12.5 hours of community roundtable transcripts, and public build logs.</p>
+<h2>2. A minimal three-layer structure (no heavy SaaS required)</h2>
+<p>I refuse to over-engineer my own notes. At its core, <code>ShuangOS</code> is just plain-text Markdown plus a lightweight SQLite FTS5 full-text search script:</p>
+<ul>
+<li><strong>L0 Core Context (4 must-read files)</strong>: <code>SELF.md</code> (verified personal baseline), <code>STYLE.md</code> (authentic writing DNA and anti-AI-slop rules), <code>NOW.md</code> (active workstreams and bottlenecks), and <code>AI_PROTOCOL.md</code> (fact-vs-inference rules and privacy boundaries).</li>
+<li><strong>L1 Thinking &amp; Projects</strong>: Only decisions, protocols, and directory pointers—<strong>never raw codebases, build caches, or giant video files</strong>, keeping the knowledge layer fast and readable.</li>
+<li><strong>L2 Full Raw Corpus</strong>: Every conversation export and transcript indexed locally so I can retrieve first-hand quotes and details in seconds while writing or shipping.</li>
+</ul>
+<blockquote>
+<p>The best part is multi-window collaboration: while building <code>liangshuang.me</code> and <code>club.liangshuang.me</code> in separate AI coding sessions, both agents read the same shared Markdown protocol to stay synchronized on design tokens, red lines, and latest decisions.</p>
+</blockquote>
+<h2>3. Let outputs feed inputs, and turn repetition into assets</h2>
+<p>Most knowledge bases die because they only collect and never ship. My rule is simple: <strong>whenever a real workflow succeeds, write the key decisions and gotchas straight back into the repo before closing the tab.</strong></p>
+<p>Next time a similar problem shows up, you do not start from zero—you compound directly on top of your previous iteration. That is the real personal moat in the AI era.</p></div>
+      <section class="faq-list" aria-label="FAQ"><h2 class="display-md" style="margin-bottom:16px;"><span data-i18n="zh">常见问题</span><span data-i18n="en">Frequently Asked</span></h2><div data-i18n="zh"><details class="faq-item"><summary>普通人有必要搭建像 ShuangOS 这样的本地知识库吗？ <span aria-hidden="true">+</span></summary><p>如果你每天都在反复和不同 AI 解释自己的背景、业务和写作风格，非常值得。不需要一开始就追求几千万字，先写好 SELF（你是谁）、STYLE（你的文风红线）和 NOW（当下主线）这三个 Markdown 文件，就能立刻减少 80% 的重复沟通。</p></details><details class="faq-item"><summary>为什么要强调「模型解耦」而不是直接存在某个 AI 的 Memory 里？ <span aria-hidden="true">+</span></summary><p>因为模型迭代太快了，今天主力用 ChatGPT，明天可能切去 Claude、Gemini 或 Codex。把资产存成纯文本 Markdown 留在自己电脑里，任何新工具进来只要读同一个入口文件就能无缝接管。</p></details><details class="faq-item"><summary>如何避免知识库变成只进不出的「电子松鼠症仓库」？ <span aria-hidden="true">+</span></summary><p>靠输出反哺输入：只在做真实项目（比如写网站、录口播、准备面试）时调用检索，并且把每次跑通的做事顺序直接固化成可复用的 Skill 或协议文档。</p></details></div><div data-i18n="en"><details class="faq-item"><summary>Is a local context OS like ShuangOS worth building for everyday users? <span aria-hidden="true">+</span></summary><p>If you keep re-explaining your background, projects, and writing tone to different AI tools, yes. You do not need tens of millions of characters—just writing three plain Markdown files (SELF, STYLE, and NOW) eliminates 80% of repetitive prompting.</p></details><details class="faq-item"><summary>Why stay model-agnostic instead of relying on one AI provider's built-in Memory? <span aria-hidden="true">+</span></summary><p>Models evolve too quickly. Today you use ChatGPT; tomorrow you switch to Claude, Gemini, or Codex. Keeping your assets as local plain-text Markdown means any new tool can onboard from the exact same entry point.</p></details><details class="faq-item"><summary>How do you stop it from becoming a digital hoarding graveyard? <span aria-hidden="true">+</span></summary><p>Let real outputs drive inputs: only query the archive when shipping real work (sites, scripts, interviews), and turn repeatable workflows directly into reusable Skills or protocol files.</p></details></div></section>
     </div>
   </article></main>
   
@@ -124,9 +143,6 @@
         <nav class="footer-pages" aria-label="Footer Secondary Pages">
           <a href="/now/"><span data-i18n="zh">现在</span><span data-i18n="en">Now</span></a>
           <a href="/milestones/"><span data-i18n="zh">里程碑</span><span data-i18n="en">Milestones</span></a>
-          <a href="/uses/"><span data-i18n="zh">好物</span><span data-i18n="en">Uses</span></a>
-          <a href="/friends/"><span data-i18n="zh">好友</span><span data-i18n="en">Friends</span></a>
-          <a href="/faq/">FAQ</a>
           <a href="/resume/"><span data-i18n="zh">简历</span><span data-i18n="en">Resume</span></a>
         </nav>
 
@@ -146,7 +162,7 @@
       <div class="footer-meta-bar">
         <div>
           <a class="footer-dev-chip" href="/milestones/"><span data-i18n="zh">开发日志</span><span data-i18n="en">Changelog</span></a>
-          <p class="footer-credit"><span data-i18n="zh">网站版本：3.1 — 持续打磨与迭代中...</span><span data-i18n="en">Version 3.1 — Continuously crafted in public...</span></p>
+          <p class="footer-credit"><span data-i18n="zh">网站版本：3.2 — 极简克制，持续迭代中...</span><span data-i18n="en">Version 3.2 — Minimal, restrained, iterating in public...</span></p>
           <p class="footer-credit"><span data-i18n="zh">本站由 梁爽 (Vera Liang) 设计与构建 · 纯静态架构 + SEO/GEO 原生支持</span><span data-i18n="en">Designed & built by Vera Liang · Pure Static + Native SEO/GEO</span></p>
           <div class="footer-pipe-links">
             <a href="/rss.xml">RSS</a>
@@ -156,8 +172,6 @@
             <a href="/llms.txt">llms.txt</a>
             <span class="footer-pipe-sep">|</span>
             <a href="https://club.liangshuang.me/" target="_blank" rel="noopener">Club ↗</a>
-            <span class="footer-pipe-sep">|</span>
-            <a href="https://lab.liangshuang.me/" target="_blank" rel="noopener">Lab ↗</a>
           </div>
         </div>
 
@@ -225,6 +239,6 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="/assets/site.js" defer></script>
+  <script src="/assets/site.js?v=3.4" defer></script>
 </body>
 </html>
